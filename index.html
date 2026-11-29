@@ -22,7 +22,16 @@
 .stream-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#3d1a1a,#2a1212);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}
 .stream-btn:hover{border-color:#e50914;background:#4a1f1f}
 @media(max-width:560px){.jp-drama-btn,.stream-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:6px}}
-</style><style>input,select,textarea{font-size:16px!important}html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}</style></head>
+</style><style>input,select,textarea{font-size:16px!important}html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}</style><style>@media(max-width:560px){
+header{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px!important;align-items:stretch!important;padding:18px 14px 12px!important}
+header>div:first-child{grid-column:1/-1;flex:none;min-width:0;display:block}
+header>div:first-child h1{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.25;white-space:nowrap}
+header>div:first-child h1 img{margin:0!important;vertical-align:baseline!important;flex:0 0 auto}
+header>div:first-child p{font-size:13px;white-space:normal}
+header>.anime-open-btn,header>.jp-drama-btn,header>.stream-btn,header>.hk-open-btn{margin:0!important;width:100%;padding:9px 4px!important}
+header>.action-menu{margin:0;min-width:0}
+header>.action-menu>summary{width:100%;justify-content:center;gap:4px;padding:9px 4px!important}
+}</style></head>
 <body><header><div><h1><img src="icon-192.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:9px;vertical-align:-8px;margin-right:8px">追劇本本</h1><p id="listUpdated">作品清單最後更新：—</p></div><button id="animeOpenBtn" type="button" class="anime-open-btn" aria-label="開啟日本動畫搜尋" title="日本動畫搜尋">動畫</button><button id="jpDramaOpenBtn" type="button" class="jp-drama-btn" aria-label="開啟未來日劇" title="未來日劇">日劇</button><button id="streamOpenBtn" type="button" class="stream-btn" aria-label="開啟串流新作" title="Netflix / Disney+ 新作">串流</button><button id="hkOpenBtn" type="button" class="hk-open-btn" aria-label="開啟香港電影情報" title="香港電影情報">電影</button><details class="action-menu"><summary aria-label="開啟資料管理清單">設定 <span class="menu-caret">▾</span></summary><div class="action-panel"><div class="menu-heading">資料管理</div><button class="menu-action" id="updateCsvBtn" type="button">🔄 更新雲端作品清單</button><button class="menu-action" id="fullExportBtn" type="button">🗃️ 匯出完整備份（含收藏）</button><label class="filebtn menu-action" for="backupJsonInput">📥 匯入完整備份（JSON）</label><input id="backupJsonInput" type="file" accept=".json,application/json" style="display:none"><div class="menu-divider"></div><div class="menu-heading">Supabase 雲端備份</div><div class="field" style="padding:0 4px 2px"><label for="sbEmailInput" style="margin:0 0 4px">使用者 Email（備份／匯入用）</label><input id="sbEmailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" style="width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;min-height:40px;font-size:14px"><div id="sbEmailHint" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px"></div></div><button class="menu-action" id="supabaseBackupBtn">☁️ 完整備份至 Supabase</button><button class="menu-action" id="supabaseRestoreBtn">⬇️ 匯入 Supabase 備份</button>
 <div class="menu-divider"></div>
 <div class="menu-heading">TMDB API（日劇／串流）</div>
