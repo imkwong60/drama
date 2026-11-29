@@ -891,6 +891,15 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
     var IMG='https://image.tmdb.org/t/p/w342';
 
     function today(){return new Date().toISOString().slice(0,10)}
+    function sinceDate(){var d=new Date();d.setFullYear(d.getFullYear()-2);return d.toISOString().slice(0,10)}
+    async function fetchAll(fn){
+      var first=await fn(1),total=Math.min(first.total_pages||1,25),out=(first.results||[]).slice();
+      for(var p=2;p<=total;p+=5){
+        var batch=[];for(var i=p;i<p+5&&i<=total;i++)batch.push(fn(i));
+        (await Promise.all(batch)).forEach(function(j){(j.results||[]).forEach(function(r){out.push(r)})});
+      }
+      return out;
+    }
     function getKey(){
       try{return localStorage.getItem('dramalist_tmdb_key_v1')||'33e4725fce7fb65de820414a2fad3625'}catch{return '33e4725fce7fb65de820414a2fad3625'}
     }
@@ -915,7 +924,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         sort_by:sort||'popularity.desc',
         with_origin_country:'JP',
         without_genres:'16',
-        'first_air_date.gte':today(),
+        'first_air_date.gte':sinceDate(),
         include_null_first_air_dates:'false',
         page:String(page)
       });
@@ -932,13 +941,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
       var btn=$("refresh");btn.disabled=true;
       try{
         var sort=$("sort").value;
-        var all=[],page=1,totalPages=1;
-        while(page<=Math.min(totalPages,3)){
-          var json=await fetchPage(page,sort);
-          totalPages=json.total_pages||1;
-          (json.results||[]).forEach(function(r){all.push(r)});
-          page++;
-        }
+        var all=await fetchAll(function(p){return fetchPage(p,sort)});
         items=all;
         loadedAt=Date.now();
         render();
@@ -959,7 +962,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         return t.toLowerCase().includes(q);
       });
       $("meta").textContent=list.length
-        ?'共 '+list.length+' 部 · 日本原產、排除動畫 · 首播 ≥ '+today()
+        ?'共 '+list.length+' 部 · 日本原產、排除動畫 · 首播 ≥ '+sinceDate()+'（近 2 年及未來）'
         :'';
       $("msg").style.display=list.length?"none":"block";
       $("msg").textContent=items.length?"沒有符合的日劇":"請按「立即更新」載入，或檢查 API Key";
@@ -1104,6 +1107,15 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
     var IMG='https://image.tmdb.org/t/p/w342';
 
     function today(){return new Date().toISOString().slice(0,10)}
+    function sinceDate(){var d=new Date();d.setFullYear(d.getFullYear()-2);return d.toISOString().slice(0,10)}
+    async function fetchAll(fn){
+      var first=await fn(1),total=Math.min(first.total_pages||1,25),out=(first.results||[]).slice();
+      for(var p=2;p<=total;p+=5){
+        var batch=[];for(var i=p;i<p+5&&i<=total;i++)batch.push(fn(i));
+        (await Promise.all(batch)).forEach(function(j){(j.results||[]).forEach(function(r){out.push(r)})});
+      }
+      return out;
+    }
     function getKey(){
       try{return localStorage.getItem('dramalist_tmdb_key_v1')||'33e4725fce7fb65de820414a2fad3625'}catch{return '33e4725fce7fb65de820414a2fad3625'}
     }
@@ -1119,7 +1131,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
       return y+"年"+mo+"月"+dd+"日 "+rel;
     }
 
-    async function fetchDiscover(type, page, platform){
+    async function fetchDiscover(type, page, platform, variant){
       var key=getKey();
       if(!key) throw new Error('請先在「設定」輸入 TMDB API Key（免費申請 themoviedb.org）');
       var params=new URLSearchParams({
@@ -1129,17 +1141,15 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         watch_region:'HK',
         page:String(page)
       });
+      var NET={netflix:'213',disney:'2739','':'213|2739'}[platform||''];
+      var PROV={netflix:'8',disney:'337','':'8|337'}[platform||''];
       if(type==='tv'){
-        params.set('first_air_date.gte', today());
-        // with_networks for original network (as problems.txt)
-        if(platform==='netflix') params.set('with_networks','213');
-        else if(platform==='disney') params.set('with_networks','2739');
-        else params.set('with_networks','213|2739');
+        params.set('first_air_date.gte', sinceDate());
+        if(variant==='net') params.set('with_networks',NET);
+        else params.set('with_watch_providers',PROV);
       }else{
-        params.set('primary_release_date.gte', today());
-        if(platform==='netflix') params.set('with_watch_providers','8');
-        else if(platform==='disney') params.set('with_watch_providers','337');
-        else params.set('with_watch_providers','8|337');
+        params.set('primary_release_date.gte', sinceDate());
+        params.set('with_watch_providers',PROV);
       }
       var endpoint=type==='tv'?'/3/discover/tv':'/3/discover/movie';
       var res=await fetch('https://api.themoviedb.org'+endpoint+'?'+params.toString());
@@ -1155,16 +1165,14 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
       var btn=$("refresh");btn.disabled=true;
       try{
         var platform=$("platform").value;
-        var all=[],page=1,totalPages=1;
-        while(page<=Math.min(totalPages,3)){
-          var json=await fetchDiscover(mode,page,platform);
-          totalPages=json.total_pages||1;
-          (json.results||[]).forEach(function(r){
-            r._type=mode;
-            all.push(r);
-          });
-          page++;
+        var all=[],seen={};
+        var variants=mode==='tv'?['net','prov']:['prov'];
+        for(var vi=0;vi<variants.length;vi++){
+          var v=variants[vi];
+          var rs=await fetchAll(function(p){return fetchDiscover(mode,p,platform,v)});
+          rs.forEach(function(r){if(seen[r.id])return;seen[r.id]=1;r._type=mode;all.push(r)});
         }
+        all.sort(function(a,b){return (b.popularity||0)-(a.popularity||0)});
         items=all;
         loadedAt=Date.now();
         render();
@@ -1185,7 +1193,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         return t.toLowerCase().includes(q);
       });
       $("meta").textContent=list.length
-        ?'共 '+list.length+' 部 · 港區 · '+(mode==='tv'?'影集':'電影')+' · 日期 ≥ '+today()
+        ?'共 '+list.length+' 部 · 港區 · '+(mode==='tv'?'影集':'電影')+' · 日期 ≥ '+sinceDate()+'（近 2 年及未來）'
         :'';
       $("msg").style.display=list.length?"none":"block";
       $("msg").textContent=items.length?"沒有符合的作品":"請按「立即更新」載入，或檢查 API Key";
