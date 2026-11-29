@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><meta name="description" content="追劇本本：可離線使用的影視資料庫，支援搜尋、篩選、收藏及觀看狀態。"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png"><title>追劇本本</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#111827"><meta name="description" content="追劇本本：可離線使用的影視資料庫，支援搜尋、篩選、收藏及觀看狀態。"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png"><title>追劇本本</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2f;--panel2:#1b2740;--text:#eef3ff;--muted:#aab7d0;--line:#2d3a55;--accent:#8bb7ff;--accent2:#c0d7ff;--good:#9be2c0}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#10182b,var(--bg) 360px);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;cursor:pointer;min-height:42px}button.primary,.filebtn.primary{background:var(--accent);color:#0b1426;border-color:transparent;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:24px max(16px,calc((100vw - 1240px)/2)) 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:.02em}header p{color:var(--muted);margin:4px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action-menu{position:relative;z-index:20}.action-menu>summary{list-style:none;cursor:pointer;user-select:none;border:1px solid var(--line);background:linear-gradient(135deg,#233453,#17243b);color:var(--text);padding:11px 16px;border-radius:13px;font-weight:650;min-height:44px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #0002}.action-menu>summary::-webkit-details-marker{display:none}.action-menu>summary:hover{border-color:var(--accent);background:#263a5b}.menu-caret{color:var(--accent);transition:transform .18s}.action-menu[open] .menu-caret{transform:rotate(180deg)}.action-panel{position:absolute;right:0;top:calc(100% + 9px);width:min(310px,calc(100vw - 28px));padding:10px;background:#111b2e;border:1px solid #354766;border-radius:16px;box-shadow:0 18px 48px #0009;display:grid;gap:7px;max-height:min(75vh,560px);overflow:auto}.menu-heading{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:5px 7px 1px}.menu-action,.action-panel .filebtn{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:9px;padding:10px 12px;min-height:42px;border-radius:10px;font-size:14px;text-decoration:none}.menu-action:hover,.action-panel .filebtn:hover{border-color:#5e7aa5;background:#263753}.action-panel .primary{background:var(--accent);color:#0b1426;border-color:transparent;font-weight:700}.menu-divider{height:1px;background:var(--line);margin:3px 4px}.wrap{max-width:1240px;margin:auto;padding:0 16px 48px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}.stat,.filters,.toolbar,.item{background:rgba(20,28,47,.94);border:1px solid var(--line);border-radius:16px}.stat{padding:13px 15px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}.filters{padding:16px;margin-bottom:14px}.filtergrid{display:grid;grid-template-columns:2fr repeat(4,minmax(120px,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input,.field select{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;min-height:43px}.filterfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.checkline{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.checkline label{display:flex;align-items:center;gap:7px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;margin-bottom:12px;flex-wrap:wrap}.toolbar .left,.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px}.item h2{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}.original{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;color:var(--accent2);border:1px solid #344a6b;background:#192943;padding:3px 8px;border-radius:999px}.details{font-size:13px;color:var(--muted);display:grid;gap:5px}.details b{color:#e6edfb;font-weight:600}.locations{border-top:1px solid var(--line);padding-top:9px;margin-top:auto;display:grid;gap:5px;font-size:13px}.cardactions{display:flex;gap:7px;margin-top:4px}.cardactions button{flex:1;font-size:13px;padding:7px 8px;min-height:38px}.on{color:var(--good)!important;border-color:#396f5d!important}.empty{padding:48px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.notice{font-size:12px;color:var(--muted);margin:12px 2px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}.filebtn{display:inline-flex;align-items:center;justify-content:center}.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,12px);display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:10px 18px 10px 11px;border-radius:999px;background:rgba(17,27,46,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #354766;color:var(--text);font-size:14px;line-height:1.35;box-shadow:0 12px 36px #000a;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast .ti{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0b1426;background:var(--good)}.toast.warn .ti{background:#ffd88a}.toast.error .ti{background:#ff9b9b}
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2f;--panel2:#1b2740;--text:#eef3ff;--muted:#aab7d0;--line:#2d3a55;--accent:#8bb7ff;--accent2:#c0d7ff;--good:#9be2c0}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#10182b,var(--bg) 360px);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;cursor:pointer;min-height:42px}button.primary,.filebtn.primary{background:var(--accent);color:#0b1426;border-color:transparent;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:24px max(16px,calc((100vw - 1240px)/2)) 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:.02em}header p{color:var(--muted);margin:4px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action-menu{position:relative;z-index:20}.action-menu>summary{list-style:none;cursor:pointer;user-select:none;border:1px solid var(--line);background:linear-gradient(135deg,#233453,#17243b);color:var(--text);padding:11px 16px;border-radius:13px;font-weight:650;min-height:44px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #0002}.action-menu>summary::-webkit-details-marker{display:none}.action-menu>summary:hover{border-color:var(--accent);background:#263a5b}.menu-caret{color:var(--accent);transition:transform .18s}.action-menu[open] .menu-caret{transform:rotate(180deg)}.action-panel{position:absolute;right:0;top:calc(100% + 9px);width:min(310px,calc(100vw - 28px));padding:10px;background:#111b2e;border:1px solid #354766;border-radius:16px;box-shadow:0 18px 48px #0009;display:grid;gap:7px;max-height:min(75vh,560px);overflow:auto}.menu-heading{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:5px 7px 1px}.menu-action,.action-panel .filebtn{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:9px;padding:10px 12px;min-height:42px;border-radius:10px;font-size:14px;text-decoration:none}.menu-action:hover,.action-panel .filebtn:hover{border-color:#5e7aa5;background:#263753}.menu-divider{height:1px;background:var(--line);margin:3px 4px}.wrap{max-width:1240px;margin:auto;padding:0 16px 48px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}.stat,.filters,.toolbar,.item{background:rgba(20,28,47,.94);border:1px solid var(--line);border-radius:16px}.stat{padding:13px 15px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}.filters{padding:16px;margin-bottom:14px}.filtergrid{display:grid;grid-template-columns:2fr repeat(4,minmax(120px,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input,.field select{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;min-height:43px}.filterfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.checkline{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.checkline label{display:flex;align-items:center;gap:7px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;margin-bottom:12px;flex-wrap:wrap}.toolbar .left,.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px}.item h2{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}.original{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;color:var(--accent2);border:1px solid #344a6b;background:#192943;padding:3px 8px;border-radius:999px}.details{font-size:13px;color:var(--muted);display:grid;gap:5px}.details b{color:#e6edfb;font-weight:600}.locations{border-top:1px solid var(--line);padding-top:9px;margin-top:auto;display:grid;gap:5px;font-size:13px}.cardactions{display:flex;gap:7px;margin-top:4px}.cardactions button{flex:1;font-size:13px;padding:7px 8px;min-height:38px}.on{color:var(--good)!important;border-color:#396f5d!important}.empty{padding:48px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.notice{font-size:12px;color:var(--muted);margin:12px 2px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}.filebtn{display:inline-flex;align-items:center;justify-content:center}.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,12px);display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:10px 18px 10px 11px;border-radius:999px;background:rgba(17,27,46,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #354766;color:var(--text);font-size:14px;line-height:1.35;box-shadow:0 12px 36px #000a;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast .ti{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0b1426;background:var(--good)}.toast.warn .ti{background:#ffd88a}.toast.error .ti{background:#ff9b9b}
 @media(max-width:900px){.filtergrid{grid-template-columns:repeat(3,minmax(0,1fr))}.filtergrid .searchfield{grid-column:1/-1}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){header{padding:18px 14px 14px;align-items:flex-start;flex-wrap:nowrap;gap:8px}header>div{flex:1;min-width:0}h1{font-size:21px;line-height:1.3}.action-menu{flex:0 0 auto;margin-left:0}.action-menu>summary{font-size:13px;padding:9px 10px;gap:6px;white-space:nowrap;min-height:40px}.action-panel{right:0}.wrap{padding:0 12px 32px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.stat span{font-size:11px}.filtergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.filtergrid .searchfield{grid-column:1/-1}.filters{padding:12px}.results{grid-template-columns:1fr;gap:9px}.item{padding:14px}.toolbar{align-items:flex-start}.toolbar .left,.toolbar .right{width:100%;justify-content:space-between}.toolbar .right select{flex:1;min-width:0}.toolbar button{flex:1}.item h2{font-size:18px}.notice{line-height:1.5}}
 .itemtop{display:flex;gap:10px;align-items:stretch;min-width:0}.itemmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.poster{position:relative;align-self:stretch;flex:0 0 clamp(72px,27%,108px);border-radius:10px;overflow:hidden;background:#0d1527;border:1px solid var(--line);cursor:zoom-in;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}.poster:hover{transform:scale(1.04);box-shadow:0 6px 20px #0007;border-color:#5e7aa5}.poster:active{transform:scale(.97)}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;pointer-events:none}.poster-count{position:absolute;right:5px;bottom:5px;z-index:1;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:rgba(11,20,38,.88);border:1px solid #5e7aa5;color:var(--accent2);font-size:11px;font-weight:700;display:grid;place-items:center;pointer-events:none;line-height:1}.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(4,7,16,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}.lightbox.open{opacity:1;visibility:visible;pointer-events:auto}.lightbox-panel{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(94vw,760px);max-height:min(90vh,920px);transform:scale(.92) translateY(16px);opacity:0;transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .28s ease}.lightbox.open .lightbox-panel{transform:scale(1) translateY(0);opacity:1}.lightbox-img-wrap{position:relative;border-radius:16px;overflow:hidden;background:#0a1224;border:1px solid #3a4f72;box-shadow:0 28px 72px #000d,0 0 0 1px #ffffff0a;max-width:100%;max-height:min(78vh,820px)}.lightbox-img-wrap img{display:block;max-width:min(94vw,760px);max-height:min(78vh,820px);width:auto;height:auto;object-fit:contain;vertical-align:middle}.lightbox-title{color:var(--text);font-size:15px;font-weight:650;text-align:center;line-height:1.4;max-width:min(90vw,640px);overflow-wrap:anywhere;text-shadow:0 2px 12px #000a;padding:0 8px}.lightbox-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));width:46px;height:46px;border-radius:50%;border:1px solid #3a4f72;background:rgba(17,27,46,.92);color:var(--text);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px #0008;transition:background .15s,border-color .15s,transform .15s;padding:0}.lightbox-close:hover{background:#2a3d5c;border-color:var(--accent);transform:scale(1.06)}.lightbox-close:active{transform:scale(.95)}.lightbox-hint{font-size:12px;color:var(--muted);opacity:.75;margin-top:-4px}
@@ -15,8 +15,19 @@
 .lightbox-next{right:max(8px,env(safe-area-inset-right))}
 .lightbox-counter{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:-2px}
 .lightbox-img-wrap img{transition:opacity .18s ease}
-@media(max-width:560px){.lightbox-nav{width:42px;height:42px;font-size:24px}}</style><style>.anime-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#3a2a52,#241a3a);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-left:auto;margin-right:8px;box-shadow:0 4px 14px #0002}.anime-open-btn:hover{border-color:#ff8fb8;background:#46315f}@media(max-width:560px){.anime-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:0}}</style><style>.hk-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#522238,#321626);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}.hk-open-btn:hover{border-color:#ff5c93;background:#662946}@media(max-width:560px){.hk-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:6px}}</style><style>.anime-open-btn,.hk-open-btn,.action-menu>summary{font-size:14px;font-weight:650;line-height:1.2;padding:11px 14px;min-height:44px;font-family:inherit;box-sizing:border-box}@media(max-width:560px){.anime-open-btn,.hk-open-btn,.action-menu>summary{font-size:13px;padding:9px 10px;min-height:40px}}</style></head>
-<body><header><div><h1><img src="icon-192.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:9px;vertical-align:-8px;margin-right:8px">追劇本本</h1><p id="listUpdated">作品清單最後更新：—</p></div><button id="animeOpenBtn" type="button" class="anime-open-btn" aria-label="開啟日本動畫搜尋" title="日本動畫搜尋">動畫</button><button id="hkOpenBtn" type="button" class="hk-open-btn" aria-label="開啟香港電影情報" title="香港電影情報">電影</button><details class="action-menu"><summary aria-label="開啟資料管理清單">設定 <span class="menu-caret">▾</span></summary><div class="action-panel"><div class="menu-heading">資料管理</div><button class="menu-action" id="updateCsvBtn" type="button">🔄 更新雲端作品清單</button><button class="menu-action primary" id="fullExportBtn" type="button">🗃️ 匯出完整備份（含收藏）</button><label class="filebtn menu-action" for="backupJsonInput">📥 匯入完整備份（JSON）</label><input id="backupJsonInput" type="file" accept=".json,application/json" style="display:none"><div class="menu-divider"></div><div class="menu-heading">Supabase 雲端備份</div><div class="field" style="padding:0 4px 2px"><label for="sbEmailInput" style="margin:0 0 4px">使用者 Email（備份／匯入用）</label><input id="sbEmailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" style="width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;min-height:40px;font-size:14px"><div id="sbEmailHint" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px"></div></div><button class="menu-action primary" id="supabaseBackupBtn">☁️ 完整備份至 Supabase</button><button class="menu-action" id="supabaseRestoreBtn">⬇️ 匯入 Supabase 備份</button><button class="menu-action hidden" id="installBtn">📲 安裝 App</button></div></details></header>
+@media(max-width:560px){.lightbox-nav{width:42px;height:42px;font-size:24px}}</style><style>.anime-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#3a2a52,#241a3a);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-left:auto;margin-right:8px;box-shadow:0 4px 14px #0002}.anime-open-btn:hover{border-color:#ff8fb8;background:#46315f}@media(max-width:560px){.anime-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:0}}</style><style>.hk-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#522238,#321626);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}.hk-open-btn:hover{border-color:#ff5c93;background:#662946}@media(max-width:560px){.hk-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:6px}}</style><style>.anime-open-btn,.hk-open-btn,.jp-drama-btn,.stream-btn,.action-menu>summary{font-size:14px;font-weight:650;line-height:1.2;padding:11px 14px;min-height:44px;font-family:inherit;box-sizing:border-box}@media(max-width:560px){.anime-open-btn,.hk-open-btn,.jp-drama-btn,.stream-btn,.action-menu>summary{font-size:13px;padding:9px 10px;min-height:40px}}</style>
+<style>
+.jp-drama-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#1e3a5f,#152a45);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}
+.jp-drama-btn:hover{border-color:#5b9bd5;background:#254a72}
+.stream-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#3d1a1a,#2a1212);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}
+.stream-btn:hover{border-color:#e50914;background:#4a1f1f}
+@media(max-width:560px){.jp-drama-btn,.stream-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:6px}}
+</style><style>input,select,textarea{font-size:16px!important}html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}</style></head>
+<body><header><div><h1><img src="icon-192.png" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:9px;vertical-align:-8px;margin-right:8px">追劇本本</h1><p id="listUpdated">作品清單最後更新：—</p></div><button id="animeOpenBtn" type="button" class="anime-open-btn" aria-label="開啟日本動畫搜尋" title="日本動畫搜尋">動畫</button><button id="jpDramaOpenBtn" type="button" class="jp-drama-btn" aria-label="開啟未來日劇" title="未來日劇">日劇</button><button id="streamOpenBtn" type="button" class="stream-btn" aria-label="開啟串流新作" title="Netflix / Disney+ 新作">串流</button><button id="hkOpenBtn" type="button" class="hk-open-btn" aria-label="開啟香港電影情報" title="香港電影情報">電影</button><details class="action-menu"><summary aria-label="開啟資料管理清單">設定 <span class="menu-caret">▾</span></summary><div class="action-panel"><div class="menu-heading">資料管理</div><button class="menu-action" id="updateCsvBtn" type="button">🔄 更新雲端作品清單</button><button class="menu-action" id="fullExportBtn" type="button">🗃️ 匯出完整備份（含收藏）</button><label class="filebtn menu-action" for="backupJsonInput">📥 匯入完整備份（JSON）</label><input id="backupJsonInput" type="file" accept=".json,application/json" style="display:none"><div class="menu-divider"></div><div class="menu-heading">Supabase 雲端備份</div><div class="field" style="padding:0 4px 2px"><label for="sbEmailInput" style="margin:0 0 4px">使用者 Email（備份／匯入用）</label><input id="sbEmailInput" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" style="width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;min-height:40px;font-size:14px"><div id="sbEmailHint" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px"></div></div><button class="menu-action" id="supabaseBackupBtn">☁️ 完整備份至 Supabase</button><button class="menu-action" id="supabaseRestoreBtn">⬇️ 匯入 Supabase 備份</button>
+<div class="menu-divider"></div>
+<div class="menu-heading">TMDB API（日劇／串流）</div>
+<div class="field" style="padding:0 4px 2px"><label for="tmdbKeyInput" style="margin:0 0 4px">API Key（免費申請）</label><input id="tmdbKeyInput" type="password" autocomplete="off" placeholder="貼上你的 TMDB API Key" style="width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 10px;min-height:40px;font-size:14px"><div id="tmdbKeyHint" style="font-size:11px;color:var(--muted);margin-top:4px;min-height:14px">免費申請：themoviedb.org → Settings → API</div></div>
+<button class="menu-action hidden" id="installBtn">📲 安裝 App</button></div></details></header>
 <main class="wrap"><section class="stats"><div class="stat"><strong id="totalCount">0</strong><span>資料庫作品</span></div><div class="stat"><strong id="shownCount">0</strong><span>目前篩選結果</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div></section>
 <section class="filters"><div class="filtergrid"><div class="field searchfield"><label for="search">關鍵字搜尋</label><input id="search" placeholder="劇名、原文、演員、類型、備份位置…" autocomplete="off"></div><div class="field"><label for="typeFilter">作品類型</label><select id="typeFilter"><option value="">全部作品類型</option></select></div><div class="field"><label for="actorFilter">演員／聲優</label><select id="actorFilter"><option value="">全部演員／聲優</option></select></div><div class="field"><label for="themeFilter">題材</label><select id="themeFilter"><option value="">全部題材</option></select></div><div class="field"><label for="languageFilter">語言</label><select id="languageFilter"><option value="">全部語言</option></select></div><div class="field"><label for="yearFilter">年份</label><select id="yearFilter"><option value="">全部年份</option></select></div></div><div class="filterfoot"><div class="checkline"><label><input id="favOnly" type="checkbox"> 只看收藏</label><label><input id="watchedOnly" type="checkbox"> 只看已觀看</label><label><input id="unwatchedOnly" type="checkbox"> 未觀看</label></div><button id="resetBtn">清除篩選</button></div></section>
 <section class="toolbar"><div class="left"><span id="resultLabel">載入資料後開始使用</span></div><div class="right"><label for="sortSelect" class="hidden">排序</label><select id="sortSelect"><option value="title">按中文名稱排序</option><option value="added">最新加入</option><option value="yearDesc">年份：新到舊</option><option value="yearAsc">年份：舊到新</option><option value="episodesDesc">集數：多到少</option><option value="episodesAsc">集數：少到多</option></select><button id="viewBtn">切換列表</button></div></section>
@@ -141,6 +152,27 @@ function setSBEmail(e){try{localStorage.setItem(SB_EMAIL_KEY,e)}catch{}}
 function readSBEmail(){const el=$('sbEmailInput');return el?el.value.trim().toLowerCase():''}
 function needSBEmail(){const email=readSBEmail();if(!email){toast('請先在「資料管理」輸入 Email');const el=$('sbEmailInput');if(el)el.focus();return null}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Email 格式不正確');const el=$('sbEmailInput');if(el)el.focus();return null}setSBEmail(email);return email}
 (function(){const el=$('sbEmailInput'),hint=$('sbEmailHint');if(!el)return;const OK=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;const show=(t,c)=>{if(hint){hint.textContent=t;hint.style.color=c||'var(--muted)'}};const saved=getSBEmail();el.value=saved;if(saved)show('✓ 已儲存，不用再輸入','var(--good)');const commit=()=>{const v=el.value.trim().toLowerCase();if(OK.test(v)){setSBEmail(v);show('✓ 已儲存，不用再輸入','var(--good)')}else if(!v){setSBEmail('');show('')}else show('Email 格式未完整')};el.addEventListener('input',commit);el.addEventListener('change',()=>{el.value=el.value.trim().toLowerCase();commit()});try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch{}})();
+// TMDB API Key persistence
+const TMDB_KEY_LS='dramalist_tmdb_key_v1';
+const TMDB_DEFAULT_KEY='33e4725fce7fb65de820414a2fad3625';
+function getTmdbKey(){try{return localStorage.getItem(TMDB_KEY_LS)||TMDB_DEFAULT_KEY}catch{return TMDB_DEFAULT_KEY}}
+function setTmdbKey(k){try{localStorage.setItem(TMDB_KEY_LS,k)}catch{}}
+(function(){
+  const el=$('tmdbKeyInput'),hint=$('tmdbKeyHint');
+  if(!el)return;
+  const saved=getTmdbKey();
+  el.value=saved;
+  if(saved){hint.textContent=saved===TMDB_DEFAULT_KEY?'✓ 使用預設 API Key':'✓ 已儲存 API Key';hint.style.color='var(--good)'}
+  const commit=()=>{
+    const v=el.value.trim();
+    if(v.length>10){setTmdbKey(v);hint.textContent='✓ 已儲存 API Key';hint.style.color='var(--good)'}
+    else if(!v){setTmdbKey('');hint.textContent='已清除，將使用預設 API Key';hint.style.color='var(--muted)'}
+    else{hint.textContent='Key 似乎太短';hint.style.color='#ffd88a'}
+  };
+  el.addEventListener('input',commit);
+  el.addEventListener('change',()=>{el.value=el.value.trim();commit()});
+})();
+
 const LISTKEY='dramalist_list_updated_v1';
 function getListUpdated(){try{return localStorage.getItem(LISTKEY)||''}catch{return ''}}
 function renderListUpdated(){const el=$('listUpdated');if(!el)return;const v=getListUpdated();const d=v?new Date(v):null;el.textContent=d&&!isNaN(d)?'作品清單最後更新：'+d.toLocaleDateString('sv-SE'):(rows.length?'作品清單最後更新：未有紀錄（請按「更新雲端作品清單」）':'作品清單最後更新：—')}
@@ -254,7 +286,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
     host.style.cssText='display:none;position:fixed;inset:0;z-index:2000';
     document.body.appendChild(host);
     var shadow=host.attachShadow({mode:'open'});
-    var CSS="\n    :host {\n      --bg: #0f0f13;\n      --card: #1a1a22;\n      --card-hover: #22222e;\n      --accent: #ff6b9d;\n      --accent2: #7c5cff;\n      --text: #e8e8f0;\n      --muted: #9898a8;\n      --border: #2a2a38;\n    }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    .app {\n      font-family: \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif;\n      background: var(--bg);\n      color: var(--text);\n      height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;\n      line-height: 1.5;\n    }\n    .header {\n      background: linear-gradient(135deg, #1a1a28 0%, #12121a 100%);\n      border-bottom: 1px solid var(--border);\n      padding: 1.25rem 1.5rem;\n      position: sticky;\n      top: 0;\n      z-index: 100;\n      backdrop-filter: blur(12px);\n    }\n    .header-inner {\n      max-width: 1280px;\n      margin: 0 auto;\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 1rem;\n      justify-content: space-between;\n    }\n    .logo h1 {\n      font-size: 1.35rem;\n      font-weight: 700;\n      background: linear-gradient(90deg, var(--accent), var(--accent2));\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n      background-clip: text;\n    }\n    .logo span {\n      font-size: 0.75rem;\n      color: var(--muted);\n      display: block;\n      margin-top: 2px;\n    }\n    .controls {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.6rem;\n      align-items: center;\n    }\n    .btn {\n      background: var(--card);\n      border: 1px solid var(--border);\n      color: var(--text);\n      padding: 0.5rem 1rem;\n      border-radius: 8px;\n      cursor: pointer;\n      font-size: 0.875rem;\n      transition: all 0.2s;\n      font-family: inherit;\n    }\n    .btn:hover { background: var(--card-hover); border-color: var(--accent); }\n    .btn.primary {\n      background: linear-gradient(135deg, var(--accent), var(--accent2));\n      border: none;\n      color: #fff;\n      font-weight: 600;\n    }\n    .btn.primary:hover { opacity: 0.9; transform: translateY(-1px); }\n    .btn:disabled { opacity: 0.5; cursor: not-allowed; }\n    select, input[type=\"search\"] {\n      background: var(--card);\n      border: 1px solid var(--border);\n      color: var(--text);\n      padding: 0.5rem 0.75rem;\n      border-radius: 8px;\n      font-size: 0.875rem;\n      font-family: inherit;\n    }\n    select:focus, input:focus { outline: none; border-color: var(--accent); }\n    .main {\n      max-width: 1280px;\n      margin: 0 auto;\n      padding: 1.5rem;\n    }\n    .status {\n      text-align: center;\n      padding: 2rem;\n      color: var(--muted);\n    }\n    .status.error { color: #f87171; }\n    .meta-bar {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 1rem;\n      margin-bottom: 1.25rem;\n      font-size: 0.875rem;\n      color: var(--muted);\n      align-items: center;\n    }\n    .meta-bar strong { color: var(--text); }\n    .grid {\n      display: grid;\n      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));\n      gap: 1.25rem;\n    }\n    .card {\n      background: var(--card);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      overflow: hidden;\n      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;\n      display: flex;\n      flex-direction: column;\n    }\n    .card:hover {\n      transform: translateY(-4px);\n      box-shadow: 0 12px 28px rgba(0,0,0,0.35);\n      border-color: var(--accent);\n    }\n    .cover {\n      position: relative;\n      aspect-ratio: 3/4;\n      background: #111;\n      overflow: hidden;\n    }\n    .cover img {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n      display: block;\n      transition: transform 0.3s;\n    }\n    .card:hover .cover img { transform: scale(1.04); }\n    .badge {\n      position: absolute;\n      top: 10px;\n      left: 10px;\n      background: rgba(0,0,0,0.75);\n      color: #fff;\n      font-size: 0.7rem;\n      padding: 0.25rem 0.5rem;\n      border-radius: 6px;\n      backdrop-filter: blur(4px);\n    }\n    .badge.score {\n      left: auto;\n      right: 10px;\n      background: linear-gradient(135deg, var(--accent), #ff8c5a);\n      font-weight: 700;\n    }\n    .badge.platform {\n      top: auto;\n      bottom: 10px;\n      left: 10px;\n      background: rgba(124, 92, 255, 0.85);\n    }\n    .info {\n      padding: 1rem;\n      flex: 1;\n      display: flex;\n      flex-direction: column;\n      gap: 0.4rem;\n    }\n    .title {\n      font-size: 1rem;\n      font-weight: 600;\n      line-height: 1.35;\n      display: -webkit-box;\n      -webkit-line-clamp: 2;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n    }\n    .title-jp {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: -webkit-box;\n      -webkit-line-clamp: 1;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n    }\n    .meta {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.5rem;\n    }\n    .tags {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.35rem;\n      margin-top: 0.35rem;\n    }\n    .tag {\n      font-size: 0.7rem;\n      background: rgba(124, 92, 255, 0.15);\n      color: #b8a8ff;\n      padding: 0.15rem 0.45rem;\n      border-radius: 4px;\n    }\n    .summary {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: -webkit-box;\n      -webkit-line-clamp: 3;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n      margin-top: 0.25rem;\n      flex: 1;\n    }\n    .card-footer {\n      padding: 0.75rem 1rem;\n      border-top: 1px solid var(--border);\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      font-size: 0.8rem;\n      color: var(--muted);\n    }\n    .card-footer a {\n      color: var(--accent);\n      text-decoration: none;\n      font-weight: 500;\n    }\n    .card-footer a:hover { text-decoration: underline; }\n    .loader {\n      width: 40px;\n      height: 40px;\n      border: 3px solid var(--border);\n      border-top-color: var(--accent);\n      border-radius: 50%;\n      animation: spin 0.8s linear infinite;\n      margin: 2rem auto;\n    }\n    @keyframes spin { to { transform: rotate(360deg); } }\n    .empty {\n      text-align: center;\n      padding: 3rem 1rem;\n      color: var(--muted);\n    }\n    footer {\n      text-align: center;\n      padding: 2rem 1rem;\n      color: var(--muted);\n      font-size: 0.8rem;\n      border-top: 1px solid var(--border);\n      margin-top: 2rem;\n    }\n    footer a { color: var(--accent); text-decoration: none; }\n    .hint {\n      font-size: 0.8rem;\n      color: var(--muted);\n      margin-bottom: 1rem;\n    }\n    @media (max-width: 600px) {\n      .header-inner { flex-direction: column; align-items: flex-start; }\n      .grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }\n      .title { font-size: 0.9rem; }\n    }\n  \n    .app { position: fixed; inset: 0; padding-bottom: env(safe-area-inset-bottom); }\n    .close-btn { font-weight: 600; }\n    .header { padding-top: calc(1.25rem + env(safe-area-inset-top)); }\n    .main { padding-bottom: 3rem; }\n";
+    var CSS="input,select,textarea{font-size:16px!important}\n    :host {\n      --bg: #0f0f13;\n      --card: #1a1a22;\n      --card-hover: #22222e;\n      --accent: #ff6b9d;\n      --accent2: #7c5cff;\n      --text: #e8e8f0;\n      --muted: #9898a8;\n      --border: #2a2a38;\n    }\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    .app {\n      font-family: \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", system-ui, sans-serif;\n      background: var(--bg);\n      color: var(--text);\n      height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;\n      line-height: 1.5;\n    }\n    .header {\n      background: linear-gradient(135deg, #1a1a28 0%, #12121a 100%);\n      border-bottom: 1px solid var(--border);\n      padding: 1.25rem 1.5rem;\n      position: sticky;\n      top: 0;\n      z-index: 100;\n      backdrop-filter: blur(12px);\n    }\n    .header-inner {\n      max-width: 1280px;\n      margin: 0 auto;\n      display: flex;\n      flex-wrap: wrap;\n      align-items: center;\n      gap: 1rem;\n      justify-content: space-between;\n    }\n    .logo h1 {\n      font-size: 1.35rem;\n      font-weight: 700;\n      background: linear-gradient(90deg, var(--accent), var(--accent2));\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n      background-clip: text;\n    }\n    .logo span {\n      font-size: 0.75rem;\n      color: var(--muted);\n      display: block;\n      margin-top: 2px;\n    }\n    .controls {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.6rem;\n      align-items: center;\n    }\n    .btn {\n      background: var(--card);\n      border: 1px solid var(--border);\n      color: var(--text);\n      padding: 0.5rem 1rem;\n      border-radius: 8px;\n      cursor: pointer;\n      font-size: 0.875rem;\n      transition: all 0.2s;\n      font-family: inherit;\n    }\n    .btn:hover { background: var(--card-hover); border-color: var(--accent); }\n    .btn.primary {\n      background: linear-gradient(135deg, var(--accent), var(--accent2));\n      border: none;\n      color: #fff;\n      font-weight: 600;\n    }\n    .btn.primary:hover { opacity: 0.9; transform: translateY(-1px); }\n    .btn:disabled { opacity: 0.5; cursor: not-allowed; }\n    select, input[type=\"search\"] {\n      background: var(--card);\n      border: 1px solid var(--border);\n      color: var(--text);\n      padding: 0.5rem 0.75rem;\n      border-radius: 8px;\n      font-size: 0.875rem;\n      font-family: inherit;\n    }\n    select:focus, input:focus { outline: none; border-color: var(--accent); }\n    .main {\n      max-width: 1280px;\n      margin: 0 auto;\n      padding: 1.5rem;\n    }\n    .status {\n      text-align: center;\n      padding: 2rem;\n      color: var(--muted);\n    }\n    .status.error { color: #f87171; }\n    .meta-bar {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 1rem;\n      margin-bottom: 1.25rem;\n      font-size: 0.875rem;\n      color: var(--muted);\n      align-items: center;\n    }\n    .meta-bar strong { color: var(--text); }\n    .grid {\n      display: grid;\n      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));\n      gap: 1.25rem;\n    }\n    .card {\n      background: var(--card);\n      border: 1px solid var(--border);\n      border-radius: 14px;\n      overflow: hidden;\n      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;\n      display: flex;\n      flex-direction: column;\n    }\n    .card:hover {\n      transform: translateY(-4px);\n      box-shadow: 0 12px 28px rgba(0,0,0,0.35);\n      border-color: var(--accent);\n    }\n    .cover {\n      position: relative;\n      aspect-ratio: 3/4;\n      background: #111;\n      overflow: hidden;\n    }\n    .cover img {\n      width: 100%;\n      height: 100%;\n      object-fit: cover;\n      display: block;\n      transition: transform 0.3s;\n    }\n    .card:hover .cover img { transform: scale(1.04); }\n    .badge {\n      position: absolute;\n      top: 10px;\n      left: 10px;\n      background: rgba(0,0,0,0.75);\n      color: #fff;\n      font-size: 0.7rem;\n      padding: 0.25rem 0.5rem;\n      border-radius: 6px;\n      backdrop-filter: blur(4px);\n    }\n    .badge.score {\n      left: auto;\n      right: 10px;\n      background: linear-gradient(135deg, var(--accent), #ff8c5a);\n      font-weight: 700;\n    }\n    .badge.platform {\n      top: auto;\n      bottom: 10px;\n      left: 10px;\n      background: rgba(124, 92, 255, 0.85);\n    }\n    .info {\n      padding: 1rem;\n      flex: 1;\n      display: flex;\n      flex-direction: column;\n      gap: 0.4rem;\n    }\n    .title {\n      font-size: 1rem;\n      font-weight: 600;\n      line-height: 1.35;\n      display: -webkit-box;\n      -webkit-line-clamp: 2;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n    }\n    .title-jp {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: -webkit-box;\n      -webkit-line-clamp: 1;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n    }\n    .meta {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.5rem;\n    }\n    .tags {\n      display: flex;\n      flex-wrap: wrap;\n      gap: 0.35rem;\n      margin-top: 0.35rem;\n    }\n    .tag {\n      font-size: 0.7rem;\n      background: rgba(124, 92, 255, 0.15);\n      color: #b8a8ff;\n      padding: 0.15rem 0.45rem;\n      border-radius: 4px;\n    }\n    .summary {\n      font-size: 0.8rem;\n      color: var(--muted);\n      display: -webkit-box;\n      -webkit-line-clamp: 3;\n      -webkit-box-orient: vertical;\n      overflow: hidden;\n      margin-top: 0.25rem;\n      flex: 1;\n    }\n    .card-footer {\n      padding: 0.75rem 1rem;\n      border-top: 1px solid var(--border);\n      display: flex;\n      justify-content: space-between;\n      align-items: center;\n      font-size: 0.8rem;\n      color: var(--muted);\n    }\n    .card-footer a {\n      color: var(--accent);\n      text-decoration: none;\n      font-weight: 500;\n    }\n    .card-footer a:hover { text-decoration: underline; }\n    .loader {\n      width: 40px;\n      height: 40px;\n      border: 3px solid var(--border);\n      border-top-color: var(--accent);\n      border-radius: 50%;\n      animation: spin 0.8s linear infinite;\n      margin: 2rem auto;\n    }\n    @keyframes spin { to { transform: rotate(360deg); } }\n    .empty {\n      text-align: center;\n      padding: 3rem 1rem;\n      color: var(--muted);\n    }\n    footer {\n      text-align: center;\n      padding: 2rem 1rem;\n      color: var(--muted);\n      font-size: 0.8rem;\n      border-top: 1px solid var(--border);\n      margin-top: 2rem;\n    }\n    footer a { color: var(--accent); text-decoration: none; }\n    .hint {\n      font-size: 0.8rem;\n      color: var(--muted);\n      margin-bottom: 1rem;\n    }\n    @media (max-width: 600px) {\n      .header-inner { flex-direction: column; align-items: flex-start; }\n      .grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }\n      .title { font-size: 0.9rem; }\n    }\n  \n    .app { position: fixed; inset: 0; padding-bottom: env(safe-area-inset-bottom); }\n    .close-btn { font-weight: 600; }\n    .header { padding-top: calc(1.25rem + env(safe-area-inset-top)); }\n    .main { padding-bottom: 3rem; }\n";
     var HTML="\n  <header class=\"header\">\n    <div class=\"header-inner\">\n      <div class=\"logo\">\n        <div>\n          <h1>日本動畫</h1>\n          <span>資料來源：Bangumi API · 無時間限制</span>\n        </div>\n      </div>\n      <div class=\"controls\">\n        <button class=\"btn close-btn\" id=\"animeCloseBtn\" type=\"button\">← 返回</button>\n        <input type=\"search\" id=\"searchInput\" placeholder=\"輸入關鍵字搜尋（支援日文／中文）…\" style=\"min-width:200px\" />\n        <select id=\"sortSelect\">\n          <option value=\"rank\">按排名</option>\n          <option value=\"score\">按評分</option>\n          <option value=\"heat\">按熱度</option>\n          <option value=\"match\">相關度</option>\n        </select>\n        <select id=\"platformSelect\">\n          <option value=\"\">全部平台</option>\n          <option value=\"TV\">TV</option>\n          <option value=\"WEB\">WEB</option>\n          <option value=\"劇場版\">劇場版</option>\n          <option value=\"OVA\">OVA</option>\n        </select>\n        <button class=\"btn primary\" id=\"searchBtn\">搜尋</button>\n        <button class=\"btn\" id=\"refreshBtn\">載入熱門</button>\n      </div>\n    </div>\n  </header>\n\n  <main class=\"main\">\n    <div class=\"meta-bar\" id=\"metaBar\" style=\"display:none\">\n      <span id=\"modeLabel\">目前模式：熱門動畫</span>\n      <span>共 <strong id=\"totalCount\">0</strong> 部</span>\n      <span id=\"lastUpdate\"></span>\n    </div>\n    <p class=\"hint\" id=\"hint\">預設顯示熱門動畫。輸入關鍵字後按「搜尋」可查找任意動畫（無時間限制）。</p>\n    <div id=\"content\">\n      <div class=\"status\"><div class=\"loader\"></div><p>正在載入動畫資料…</p></div>\n    </div>\n  </main>\n\n  <footer>\n    資料來自 <a href=\"https://bgm.tv\" target=\"_blank\" rel=\"noopener\">Bangumi</a> ·\n    使用 <a href=\"https://bangumi.github.io/api/\" target=\"_blank\" rel=\"noopener\">Bangumi API</a> ·\n    本頁僅供學習與個人使用\n  </footer>\n\n  ";
     var started=false, prevOverflow='';
     function loadOpenCC(){
@@ -578,7 +610,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
     document.body.appendChild(host);
     var R=host.attachShadow({mode:'open'});
 
-    var CSS=`
+    var CSS=`input,select,textarea{font-size:16px!important}
     :host{--bg:#0b1020;--card:#141c2f;--text:#eef3ff;--sub:#aab7d0;--line:#2d3a55;--accent:#ff5c93;--chip:#1b2740}
     *{box-sizing:border-box}
     .app{color-scheme:dark;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}
@@ -772,4 +804,450 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
   }catch(err){console.error('[hk-movies]',err)}
 })();
 </script>
-</body></html>
+
+<!-- ===== 未來日劇模組（獨立 Shadow DOM，TMDB Discover）===== -->
+<script>
+(function(){
+  try{
+    var host=document.createElement('div');
+    host.id='jpDramaHost';
+    host.style.cssText='display:none;position:fixed;inset:0;z-index:2000';
+    document.body.appendChild(host);
+    var R=host.attachShadow({mode:'open'});
+
+    var CSS=`input,select,textarea{font-size:16px!important}
+    :host{--bg:#0b1020;--card:#141c2f;--text:#eef3ff;--sub:#aab7d0;--line:#2d3a55;--accent:#5b9bd5;--chip:#1b2740}
+    *{box-sizing:border-box}
+    .app{color-scheme:dark;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}
+    header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+    .top{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    h1{font-size:20px;margin:0 auto 0 0}
+    input,select,button{font:inherit;color:var(--text)}
+    input,select{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px}
+    input{min-width:150px}
+    .btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;cursor:pointer}
+    .btn:disabled{opacity:.5;cursor:wait}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#0b1426;font-weight:600}
+    main{max-width:1200px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+    .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+    .card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;transition:border-color .15s}
+    .card:hover{border-color:var(--accent)}
+    .poster{width:96px;flex:none;aspect-ratio:2/3;border-radius:8px;background:var(--chip);object-fit:cover}
+    .info{min-width:0;flex:1}
+    .title{font-weight:700;font-size:16px;line-height:1.3;margin:0 0 2px}
+    .title a{color:inherit;text-decoration:none}
+    .title a:hover{color:var(--accent)}
+    .en{color:var(--sub);font-size:12px;margin-bottom:6px}
+    .date{color:var(--accent);font-weight:600;font-size:13px;margin-bottom:6px}
+    .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+    .chip{background:var(--chip);border-radius:6px;padding:2px 7px;font-size:12px;color:var(--sub)}
+    .score{background:linear-gradient(135deg,#5b9bd5,#3a7ab5);color:#fff;font-weight:700}
+    .row{font-size:12.5px;color:var(--sub);margin:2px 0}
+    .syn{font-size:12.5px;margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+    .syn.open{-webkit-line-clamp:unset}
+    .msg{padding:40px 10px;text-align:center;color:var(--sub)}
+    .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:13px;display:none;max-width:92vw;z-index:10}
+    .loader{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:1.5rem auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:560px){h1{font-size:18px}input{flex:1;min-width:0}.grid{grid-template-columns:1fr}}
+    `;
+
+    var HTML=`
+    <header>
+      <div class="top">
+        <button class="btn" id="jpClose" type="button">← 返回</button>
+        <h1>🇯🇵 未來日劇</h1>
+        <input id="q" type="search" placeholder="搜尋劇名…">
+        <select id="sort">
+          <option value="popularity.desc">人氣</option>
+          <option value="first_air_date.asc">上映日：近→遠</option>
+          <option value="first_air_date.desc">上映日：遠→近</option>
+          <option value="vote_average.desc">評分</option>
+        </select>
+        <button class="btn primary" id="refresh" type="button">立即更新</button>
+      </div>
+    </header>
+    <main>
+      <div class="meta" id="meta"></div>
+      <div class="grid" id="grid"></div>
+      <div class="msg" id="msg"><div class="loader"></div><p>載入中…</p></div>
+    </main>
+    <div class="toast" id="toast"></div>
+    `;
+
+    var items=[],started=false,prevOverflow='',loadedAt=0;
+    var $=function(id){return R.getElementById(id)};
+    var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+    var IMG='https://image.tmdb.org/t/p/w342';
+
+    function today(){return new Date().toISOString().slice(0,10)}
+    function getKey(){
+      try{return localStorage.getItem('dramalist_tmdb_key_v1')||'33e4725fce7fb65de820414a2fad3625'}catch{return '33e4725fce7fb65de820414a2fad3625'}
+    }
+    function toast(t){
+      var el=$("toast");el.textContent=t;el.style.display="block";
+      clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display="none"},3500);
+    }
+    function fmtDate(d){
+      if(!d) return "上映日未定";
+      var p=d.split("-").map(Number),y=p[0],mo=p[1],dd=p[2];
+      var days=Math.round((new Date(y,mo-1,dd)-new Date(new Date().toDateString()))/864e5);
+      var rel=days>0?"（"+days+" 日後）":days===0?"（今日）":"";
+      return y+"年"+mo+"月"+dd+"日 "+rel;
+    }
+
+    async function fetchPage(page,sort){
+      var key=getKey();
+      if(!key) throw new Error('請先在「設定」輸入 TMDB API Key（免費申請 themoviedb.org）');
+      var params=new URLSearchParams({
+        api_key:key,
+        language:'zh-HK',
+        sort_by:sort||'popularity.desc',
+        with_origin_country:'JP',
+        without_genres:'16',
+        'first_air_date.gte':today(),
+        include_null_first_air_dates:'false',
+        page:String(page)
+      });
+      var res=await fetch('https://api.themoviedb.org/3/discover/tv?'+params.toString());
+      if(res.status===401) throw new Error('API Key 無效，請檢查設定中的 TMDB Key');
+      if(!res.ok) throw new Error('TMDB 錯誤 HTTP '+res.status);
+      return res.json();
+    }
+
+    async function load(){
+      $("msg").style.display="block";
+      $("msg").innerHTML='<div class="loader"></div><p>載入中…</p>';
+      $("grid").innerHTML="";
+      var btn=$("refresh");btn.disabled=true;
+      try{
+        var sort=$("sort").value;
+        var all=[],page=1,totalPages=1;
+        while(page<=Math.min(totalPages,3)){
+          var json=await fetchPage(page,sort);
+          totalPages=json.total_pages||1;
+          (json.results||[]).forEach(function(r){all.push(r)});
+          page++;
+        }
+        items=all;
+        loadedAt=Date.now();
+        render();
+        toast('已載入 '+items.length+' 部未來日劇');
+      }catch(e){
+        $("msg").textContent=e.message||'載入失敗';
+        $("meta").textContent="";
+      }finally{
+        btn.disabled=false;
+      }
+    }
+
+    function render(){
+      var q=$("q").value.trim().toLowerCase();
+      var list=items.filter(function(m){
+        if(!q) return true;
+        var t=(m.name||'')+' '+(m.original_name||'')+' '+(m.overview||'');
+        return t.toLowerCase().includes(q);
+      });
+      $("meta").textContent=list.length
+        ?'共 '+list.length+' 部 · 日本原產、排除動畫 · 首播 ≥ '+today()
+        :'';
+      $("msg").style.display=list.length?"none":"block";
+      $("msg").textContent=items.length?"沒有符合的日劇":"請按「立即更新」載入，或檢查 API Key";
+
+      $("grid").innerHTML=list.map(function(m){
+        var title=m.name||m.original_name||'（未命名）';
+        var orig=m.original_name&&m.original_name!==m.name?m.original_name:'';
+        var poster=m.poster_path?IMG+m.poster_path:'';
+        var score=m.vote_average>0?m.vote_average.toFixed(1):'—';
+        var url='https://www.themoviedb.org/tv/'+m.id;
+        return '<article class="card">'+
+          (poster?'<img class="poster" loading="lazy" referrerpolicy="no-referrer" src="'+esc(poster)+'" alt="'+esc(title)+'">':'<div class="poster"></div>')+
+          '<div class="info">'+
+            '<h2 class="title"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+'</a></h2>'+
+            (orig?'<div class="en">'+esc(orig)+'</div>':'')+
+            '<div class="date">'+fmtDate(m.first_air_date)+'</div>'+
+            '<div class="chips">'+
+              '<span class="chip score">★ '+score+'</span>'+
+              (m.origin_country&&m.origin_country.length?'<span class="chip">'+esc(m.origin_country.join(','))+'</span>':'')+
+            '</div>'+
+            (m.overview?'<div class="syn">'+esc(m.overview)+'</div>':'')+
+          '</div></article>';
+      }).join('');
+    }
+
+    function open(){
+      host.style.display='block';
+      prevOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      if(!started){
+        started=true;
+        R.innerHTML='<style>'+CSS+'</style><div class="app">'+HTML+'</div>';
+        $('q').addEventListener('input',render);
+        $('sort').addEventListener('change',function(){load()});
+        $('refresh').addEventListener('click',load);
+        $('jpClose').addEventListener('click',close);
+        $('grid').addEventListener('click',function(e){
+          var s=e.target.closest&&e.target.closest('.syn');
+          if(s) s.classList.toggle('open');
+        });
+        load();
+      }else if(Date.now()-loadedAt>15*60*1000){
+        load();
+      }
+    }
+    function close(){
+      host.style.display='none';
+      document.body.style.overflow=prevOverflow;
+    }
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&host.style.display==='block') close();
+    });
+    var btn=document.getElementById('jpDramaOpenBtn');
+    if(btn) btn.addEventListener('click',open);
+  }catch(err){console.error('[jp-drama]',err)}
+})();
+</script>
+
+<!-- ===== 串流新作模組（Netflix / Disney+ · 獨立 Shadow DOM，TMDB Discover）===== -->
+<script>
+(function(){
+  try{
+    var host=document.createElement('div');
+    host.id='streamHost';
+    host.style.cssText='display:none;position:fixed;inset:0;z-index:2000';
+    document.body.appendChild(host);
+    var R=host.attachShadow({mode:'open'});
+
+    var CSS=`input,select,textarea{font-size:16px!important}
+    :host{--bg:#0b1020;--card:#141c2f;--text:#eef3ff;--sub:#aab7d0;--line:#2d3a55;--accent:#e50914;--chip:#1b2740}
+    *{box-sizing:border-box}
+    .app{color-scheme:dark;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.5}
+    header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+    .top{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    h1{font-size:20px;margin:0 auto 0 0}
+    .tabs{display:flex;gap:6px}
+    .tab,button,select,input{font:inherit;color:var(--text)}
+    .tab{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:999px;cursor:pointer}
+    .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+    input,select{border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px}
+    input{min-width:140px}
+    .btn{border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;cursor:pointer}
+    .btn:disabled{opacity:.5;cursor:wait}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+    main{max-width:1200px;margin:0 auto;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+    .meta{color:var(--sub);font-size:13px;margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+    .card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;transition:border-color .15s}
+    .card:hover{border-color:var(--accent)}
+    .poster{width:96px;flex:none;aspect-ratio:2/3;border-radius:8px;background:var(--chip);object-fit:cover}
+    .info{min-width:0;flex:1}
+    .title{font-weight:700;font-size:16px;line-height:1.3;margin:0 0 2px}
+    .title a{color:inherit;text-decoration:none}
+    .title a:hover{color:var(--accent)}
+    .en{color:var(--sub);font-size:12px;margin-bottom:6px}
+    .date{color:var(--accent);font-weight:600;font-size:13px;margin-bottom:6px}
+    .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+    .chip{background:var(--chip);border-radius:6px;padding:2px 7px;font-size:12px;color:var(--sub)}
+    .chip.netflix{background:#e50914;color:#fff}
+    .chip.disney{background:#113ccf;color:#fff}
+    .score{font-weight:700}
+    .syn{font-size:12.5px;margin-top:6px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+    .syn.open{-webkit-line-clamp:unset}
+    .msg{padding:40px 10px;text-align:center;color:var(--sub)}
+    .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:13px;display:none;max-width:92vw;z-index:10}
+    .loader{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:1.5rem auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:560px){h1{font-size:18px}input{flex:1;min-width:0}.grid{grid-template-columns:1fr}}
+    `;
+
+    var HTML=`
+    <header>
+      <div class="top">
+        <button class="btn" id="stClose" type="button">← 返回</button>
+        <h1>📺 串流新作</h1>
+        <div class="tabs">
+          <button class="tab on" data-mode="tv" type="button">影集</button>
+          <button class="tab" data-mode="movie" type="button">電影</button>
+        </div>
+        <input id="q" type="search" placeholder="搜尋片名…">
+        <select id="platform">
+          <option value="">Netflix + Disney+</option>
+          <option value="netflix">只看 Netflix</option>
+          <option value="disney">只看 Disney+</option>
+        </select>
+        <button class="btn primary" id="refresh" type="button">立即更新</button>
+      </div>
+    </header>
+    <main>
+      <div class="meta" id="meta"></div>
+      <div class="grid" id="grid"></div>
+      <div class="msg" id="msg"><div class="loader"></div><p>載入中…</p></div>
+    </main>
+    <div class="toast" id="toast"></div>
+    `;
+
+    // Networks: Netflix=213, Disney+=2739
+    // Watch providers: Netflix=8, Disney+=337
+    var mode='tv', items=[], started=false, prevOverflow='', loadedAt=0;
+    var $=function(id){return R.getElementById(id)};
+    var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+    var IMG='https://image.tmdb.org/t/p/w342';
+
+    function today(){return new Date().toISOString().slice(0,10)}
+    function getKey(){
+      try{return localStorage.getItem('dramalist_tmdb_key_v1')||'33e4725fce7fb65de820414a2fad3625'}catch{return '33e4725fce7fb65de820414a2fad3625'}
+    }
+    function toast(t){
+      var el=$("toast");el.textContent=t;el.style.display="block";
+      clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display="none"},3500);
+    }
+    function fmtDate(d){
+      if(!d) return "上映日未定";
+      var p=d.split("-").map(Number),y=p[0],mo=p[1],dd=p[2];
+      var days=Math.round((new Date(y,mo-1,dd)-new Date(new Date().toDateString()))/864e5);
+      var rel=days>0?"（"+days+" 日後）":days===0?"（今日）":"";
+      return y+"年"+mo+"月"+dd+"日 "+rel;
+    }
+
+    async function fetchDiscover(type, page, platform){
+      var key=getKey();
+      if(!key) throw new Error('請先在「設定」輸入 TMDB API Key（免費申請 themoviedb.org）');
+      var params=new URLSearchParams({
+        api_key:key,
+        language:'zh-HK',
+        sort_by:'popularity.desc',
+        watch_region:'HK',
+        page:String(page)
+      });
+      if(type==='tv'){
+        params.set('first_air_date.gte', today());
+        // with_networks for original network (as problems.txt)
+        if(platform==='netflix') params.set('with_networks','213');
+        else if(platform==='disney') params.set('with_networks','2739');
+        else params.set('with_networks','213|2739');
+      }else{
+        params.set('primary_release_date.gte', today());
+        if(platform==='netflix') params.set('with_watch_providers','8');
+        else if(platform==='disney') params.set('with_watch_providers','337');
+        else params.set('with_watch_providers','8|337');
+      }
+      var endpoint=type==='tv'?'/3/discover/tv':'/3/discover/movie';
+      var res=await fetch('https://api.themoviedb.org'+endpoint+'?'+params.toString());
+      if(res.status===401) throw new Error('API Key 無效，請檢查設定中的 TMDB Key');
+      if(!res.ok) throw new Error('TMDB 錯誤 HTTP '+res.status);
+      return res.json();
+    }
+
+    async function load(){
+      $("msg").style.display="block";
+      $("msg").innerHTML='<div class="loader"></div><p>載入中…</p>';
+      $("grid").innerHTML="";
+      var btn=$("refresh");btn.disabled=true;
+      try{
+        var platform=$("platform").value;
+        var all=[],page=1,totalPages=1;
+        while(page<=Math.min(totalPages,3)){
+          var json=await fetchDiscover(mode,page,platform);
+          totalPages=json.total_pages||1;
+          (json.results||[]).forEach(function(r){
+            r._type=mode;
+            all.push(r);
+          });
+          page++;
+        }
+        items=all;
+        loadedAt=Date.now();
+        render();
+        toast('已載入 '+items.length+' 部'+(mode==='tv'?'影集':'電影'));
+      }catch(e){
+        $("msg").textContent=e.message||'載入失敗';
+        $("meta").textContent="";
+      }finally{
+        btn.disabled=false;
+      }
+    }
+
+    function render(){
+      var q=$("q").value.trim().toLowerCase();
+      var list=items.filter(function(m){
+        if(!q) return true;
+        var t=(m.title||m.name||'')+' '+(m.original_title||m.original_name||'')+' '+(m.overview||'');
+        return t.toLowerCase().includes(q);
+      });
+      $("meta").textContent=list.length
+        ?'共 '+list.length+' 部 · 港區 · '+(mode==='tv'?'影集':'電影')+' · 日期 ≥ '+today()
+        :'';
+      $("msg").style.display=list.length?"none":"block";
+      $("msg").textContent=items.length?"沒有符合的作品":"請按「立即更新」載入，或檢查 API Key";
+
+      $("grid").innerHTML=list.map(function(m){
+        var title=m.title||m.name||m.original_title||m.original_name||'（未命名）';
+        var orig=(m.original_title||m.original_name||'');
+        if(orig===title) orig='';
+        var poster=m.poster_path?IMG+m.poster_path:'';
+        var score=m.vote_average>0?m.vote_average.toFixed(1):'—';
+        var date=m.release_date||m.first_air_date||'';
+        var url='https://www.themoviedb.org/'+(mode==='tv'?'tv':'movie')+'/'+m.id;
+        var platformLabel='';
+        // Heuristic: if we filtered single platform, show it; otherwise try to infer from nothing (TMDB discover doesn't return providers in list)
+        var plat=$("platform").value;
+        if(plat==='netflix') platformLabel='<span class="chip netflix">Netflix</span>';
+        else if(plat==='disney') platformLabel='<span class="chip disney">Disney+</span>';
+        else platformLabel='<span class="chip">Netflix / Disney+</span>';
+        return '<article class="card">'+
+          (poster?'<img class="poster" loading="lazy" referrerpolicy="no-referrer" src="'+esc(poster)+'" alt="'+esc(title)+'">':'<div class="poster"></div>')+
+          '<div class="info">'+
+            '<h2 class="title"><a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(title)+'</a></h2>'+
+            (orig?'<div class="en">'+esc(orig)+'</div>':'')+
+            '<div class="date">'+fmtDate(date)+'</div>'+
+            '<div class="chips">'+
+              platformLabel+
+              '<span class="chip score">★ '+score+'</span>'+
+            '</div>'+
+            (m.overview?'<div class="syn">'+esc(m.overview)+'</div>':'')+
+          '</div></article>';
+      }).join('');
+    }
+
+    function open(){
+      host.style.display='block';
+      prevOverflow=document.body.style.overflow;
+      document.body.style.overflow='hidden';
+      if(!started){
+        started=true;
+        R.innerHTML='<style>'+CSS+'</style><div class="app">'+HTML+'</div>';
+        R.querySelectorAll('.tab').forEach(function(b){
+          b.addEventListener('click',function(){
+            R.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+            b.classList.add('on');
+            mode=b.dataset.mode;
+            load();
+          });
+        });
+        $('q').addEventListener('input',render);
+        $('platform').addEventListener('change',function(){load()});
+        $('refresh').addEventListener('click',load);
+        $('stClose').addEventListener('click',close);
+        $('grid').addEventListener('click',function(e){
+          var s=e.target.closest&&e.target.closest('.syn');
+          if(s) s.classList.toggle('open');
+        });
+        load();
+      }else if(Date.now()-loadedAt>15*60*1000){
+        load();
+      }
+    }
+    function close(){
+      host.style.display='none';
+      document.body.style.overflow=prevOverflow;
+    }
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&host.style.display==='block') close();
+    });
+    var btn=document.getElementById('streamOpenBtn');
+    if(btn) btn.addEventListener('click',open);
+  }catch(err){console.error('[stream]',err)}
+})();
+</script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script></body></html>
