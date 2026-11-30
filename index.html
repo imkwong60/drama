@@ -95,6 +95,7 @@ const THEME_ALIASES = [
  ['音樂',['音樂','music']],
  ['競技',['運動','競技','sports']],
  ['紀錄',['紀錄片','紀錄','documentary']],
+ ['忍者',['忍者','ninja']],
 ];
 function themeTags(r){const raw=get(r,COLS[2]).toLocaleLowerCase();if(!raw)return [];return [...new Set(THEME_ALIASES.filter(([name,aliases])=>aliases.some(alias=>raw.includes(alias.toLocaleLowerCase()))).map(([name])=>name))]}
 // 演員／聲優選項只從專用欄位取得，避免把題材標籤混入演員清單；TVB 另歸入作品類型。
