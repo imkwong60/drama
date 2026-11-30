@@ -70,7 +70,7 @@ function typeTags(r){return [...new Set(splitTags(get(r,COLS[2])).map(canonicalT
 // 題材使用白名單，但以「包含關鍵字」比對，不要求資料表標籤完整對齊。
 // 例如「愛情科幻」會同時命中「愛情」及「科幻」。
 const THEME_ALIASES = [
- ['愛情',['愛情','浪漫','romance','romantic']],
+ ['戀愛',['愛情','戀愛','romance','romantic']],
  ['喜劇',['喜劇','搞笑','comedy']],
  ['科幻',['科幻','科學幻想','science fiction','sci-fi','scifi']],
  ['恐怖',['恐怖','horror']],
@@ -95,7 +95,7 @@ const THEME_ALIASES = [
  ['政治',['政治','political']],
  ['音樂',['音樂','music']],
  ['歌舞',['歌舞','musical']],
- ['運動',['運動','體育','sports']],
+ ['競技',['運動','競技','sports']],
  ['紀錄',['紀錄片','紀錄','documentary']],
  ['愛情喜劇',['愛情喜劇','romantic comedy','rom-com']]
 ];
