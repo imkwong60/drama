@@ -74,7 +74,6 @@ const THEME_ALIASES = [
  ['喜劇',['喜劇','搞笑','comedy']],
  ['科幻',['科幻','科學幻想','science fiction','sci-fi','scifi']],
  ['恐怖',['恐怖','horror']],
- ['驚悚',['驚悚','thriller']],
  ['動作',['動作','action']],
  ['冒險',['冒險','探險','之旅','adventure']],
  ['懸疑',['懸疑','mystery']],
@@ -94,10 +93,8 @@ const THEME_ALIASES = [
  ['醫療',['醫療','醫院','medical']],
  ['政治',['政治','political']],
  ['音樂',['音樂','music']],
- ['歌舞',['歌舞','musical']],
  ['競技',['運動','競技','sports']],
  ['紀錄',['紀錄片','紀錄','documentary']],
- ['愛情喜劇',['愛情喜劇','romantic comedy','rom-com']]
 ];
 function themeTags(r){const raw=get(r,COLS[2]).toLocaleLowerCase();if(!raw)return [];return [...new Set(THEME_ALIASES.filter(([name,aliases])=>aliases.some(alias=>raw.includes(alias.toLocaleLowerCase()))).map(([name])=>name))]}
 // 演員／聲優選項只從專用欄位取得，避免把題材標籤混入演員清單；TVB 另歸入作品類型。
