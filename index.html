@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#111827"><meta name="description" content="追劇本本：可離線使用的影視資料庫，支援搜尋、篩選、收藏及觀看狀態。"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png"><title>追劇本本</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827"><meta name="description" content="追劇本本：可離線使用的影視資料庫，支援搜尋、篩選、收藏及觀看狀態。"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-192.png"><title>追劇本本</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#141c2f;--panel2:#1b2740;--text:#eef3ff;--muted:#aab7d0;--line:#2d3a55;--accent:#8bb7ff;--accent2:#c0d7ff;--good:#9be2c0}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#10182b,var(--bg) 360px);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select{font:inherit}button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;cursor:pointer;min-height:42px}button.primary,.filebtn.primary{background:var(--accent);color:#0b1426;border-color:transparent;font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}header{padding:24px max(16px,calc((100vw - 1240px)/2)) 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:.02em}header p{color:var(--muted);margin:4px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.action-menu{position:relative;z-index:20}.action-menu>summary{list-style:none;cursor:pointer;user-select:none;border:1px solid var(--line);background:linear-gradient(135deg,#233453,#17243b);color:var(--text);padding:11px 16px;border-radius:13px;font-weight:650;min-height:44px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 14px #0002}.action-menu>summary::-webkit-details-marker{display:none}.action-menu>summary:hover{border-color:var(--accent);background:#263a5b}.menu-caret{color:var(--accent);transition:transform .18s}.action-menu[open] .menu-caret{transform:rotate(180deg)}.action-panel{position:absolute;right:0;top:calc(100% + 9px);width:min(310px,calc(100vw - 28px));padding:10px;background:#111b2e;border:1px solid #354766;border-radius:16px;box-shadow:0 18px 48px #0009;display:grid;gap:7px;max-height:min(75vh,560px);overflow:auto}.menu-heading{font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700;padding:5px 7px 1px}.menu-action,.action-panel .filebtn{width:100%;display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:9px;padding:10px 12px;min-height:42px;border-radius:10px;font-size:14px;text-decoration:none}.menu-action:hover,.action-panel .filebtn:hover{border-color:#5e7aa5;background:#263753}.menu-divider{height:1px;background:var(--line);margin:3px 4px}.wrap{max-width:1240px;margin:auto;padding:0 16px 48px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}.stat,.filters,.toolbar,.item{background:rgba(20,28,47,.94);border:1px solid var(--line);border-radius:16px}.stat{padding:13px 15px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}.filters{padding:16px;margin-bottom:14px}.filtergrid{display:grid;grid-template-columns:2fr repeat(4,minmax(120px,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}.field input,.field select{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px;min-height:43px}.filterfoot{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}.checkline{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}.checkline label{display:flex;align-items:center;gap:7px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;margin-bottom:12px;flex-wrap:wrap}.toolbar .left,.toolbar .right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.toolbar select{background:#0d1527;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.item{padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px}.item h2{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere}.original{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{font-size:12px;color:var(--accent2);border:1px solid #344a6b;background:#192943;padding:3px 8px;border-radius:999px}.details{font-size:13px;color:var(--muted);display:grid;gap:5px}.details b{color:#e6edfb;font-weight:600}.locations{border-top:1px solid var(--line);padding-top:9px;margin-top:auto;display:grid;gap:5px;font-size:13px}.cardactions{display:flex;gap:7px;margin-top:4px}.cardactions button{flex:1;font-size:13px;padding:7px 8px;min-height:38px}.on{color:var(--good)!important;border-color:#396f5d!important}.empty{padding:48px 16px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}.notice{font-size:12px;color:var(--muted);margin:12px 2px}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}.filebtn{display:inline-flex;align-items:center;justify-content:center}.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,12px);display:flex;align-items:center;gap:10px;max-width:min(92vw,420px);padding:10px 18px 10px 11px;border-radius:999px;background:rgba(17,27,46,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid #354766;color:var(--text);font-size:14px;line-height:1.35;box-shadow:0 12px 36px #000a;z-index:50;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s}.toast.show{opacity:1;transform:translate(-50%,0)}.toast .ti{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#0b1426;background:var(--good)}.toast.warn .ti{background:#ffd88a}.toast.error .ti{background:#ff9b9b}
 @media(max-width:900px){.filtergrid{grid-template-columns:repeat(3,minmax(0,1fr))}.filtergrid .searchfield{grid-column:1/-1}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -15,6 +15,12 @@
 .lightbox-next{right:max(8px,env(safe-area-inset-right))}
 .lightbox-counter{font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:-2px}
 .lightbox-img-wrap img{transition:opacity .18s ease}
+.results.list-view{grid-template-columns:1fr!important}
+.results.list-view .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px}
+.results.list-view .itemtop{grid-column:1}
+.results.list-view .locations{grid-column:1;grid-row:2}
+.results.list-view .cardactions{grid-column:2;grid-row:1/3;align-self:start;min-width:150px;flex-direction:column}
+.results.list-view .cardactions button{width:100%}
 @media(max-width:560px){.lightbox-nav{width:42px;height:42px;font-size:24px}}</style><style>.anime-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#3a2a52,#241a3a);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-left:auto;margin-right:8px;box-shadow:0 4px 14px #0002}.anime-open-btn:hover{border-color:#ff8fb8;background:#46315f}@media(max-width:560px){.anime-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:0}}</style><style>.hk-open-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#522238,#321626);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}.hk-open-btn:hover{border-color:#ff5c93;background:#662946}@media(max-width:560px){.hk-open-btn{font-size:13px;padding:9px 10px;min-height:40px;margin-right:6px}}</style><style>.anime-open-btn,.hk-open-btn,.jp-drama-btn,.stream-btn,.action-menu>summary{font-size:14px;font-weight:650;line-height:1.2;padding:11px 14px;min-height:44px;font-family:inherit;box-sizing:border-box}@media(max-width:560px){.anime-open-btn,.hk-open-btn,.jp-drama-btn,.stream-btn,.action-menu>summary{font-size:13px;padding:9px 10px;min-height:40px}}</style>
 <style>
 .jp-drama-btn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,#1e3a5f,#152a45);color:var(--text);padding:11px 14px;border-radius:13px;font-weight:650;min-height:44px;font-size:14px;font-family:inherit;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px #0002}
@@ -39,13 +45,13 @@ header>.action-menu>summary{width:100%;justify-content:center;gap:4px;padding:9p
 <button class="menu-action hidden" id="installBtn">📲 安裝 App</button></div></details></header>
 <main class="wrap"><section class="stats"><div class="stat"><strong id="totalCount">0</strong><span>資料庫作品</span></div><div class="stat"><strong id="shownCount">0</strong><span>目前篩選結果</span></div><div class="stat"><strong id="favCount">0</strong><span>我的收藏</span></div></section>
 <section class="filters"><div class="filtergrid"><div class="field searchfield"><label for="search">關鍵字搜尋</label><input id="search" placeholder="劇名、原文、演員、類型、備份位置…" autocomplete="off"></div><div class="field"><label for="typeFilter">作品類型</label><select id="typeFilter"><option value="">全部作品類型</option></select></div><div class="field"><label for="actorFilter">演員／聲優</label><select id="actorFilter"><option value="">全部演員／聲優</option></select></div><div class="field"><label for="themeFilter">題材</label><select id="themeFilter"><option value="">全部題材</option></select></div><div class="field"><label for="languageFilter">語言</label><select id="languageFilter"><option value="">全部語言</option></select></div><div class="field"><label for="yearFilter">年份</label><select id="yearFilter"><option value="">全部年份</option></select></div></div><div class="filterfoot"><div class="checkline"><label><input id="favOnly" type="checkbox"> 只看收藏</label><label><input id="watchedOnly" type="checkbox"> 只看已觀看</label><label><input id="unwatchedOnly" type="checkbox"> 未觀看</label></div><button id="resetBtn">清除篩選</button></div></section>
-<section class="toolbar"><div class="left"><span id="resultLabel">載入資料後開始使用</span></div><div class="right"><label for="sortSelect" class="hidden">排序</label><select id="sortSelect"><option value="title">按中文名稱排序</option><option value="added">最新加入</option><option value="yearDesc">年份：新到舊</option><option value="yearAsc">年份：舊到新</option><option value="episodesDesc">集數：多到少</option><option value="episodesAsc">集數：少到多</option></select><button id="viewBtn">切換列表</button></div></section>
-<section id="results" class="results" aria-live="polite"></section><p class="notice">作品清單、收藏及觀看狀態均儲存在本機。請定期匯出「完整備份（JSON）」，或備份至 Supabase，避免清除瀏覽器資料後遺失。</p></main><footer>影視資料庫 PWA · 支援完整 JSON 備份及 Supabase 雲端備份 · 本機資料優先</footer><div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="劇照放大預覽"><button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉">×</button><button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一張">‹</button><button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">›</button><div class="lightbox-panel"><div class="lightbox-img-wrap"><img id="lightboxImg" src="" alt=""></div><div class="lightbox-title" id="lightboxTitle"></div><div class="lightbox-counter" id="lightboxCounter"></div><div class="lightbox-hint">左右滑動或按 ← → 切換 · Esc 關閉</div></div></div>
+<section class="toolbar"><div class="left"><span id="resultLabel" aria-live="polite" aria-atomic="true">載入資料後開始使用</span></div><div class="right"><label for="sortSelect" class="hidden">排序</label><select id="sortSelect"><option value="title">按中文名稱排序</option><option value="added">最新加入</option><option value="yearDesc">年份：新到舊</option><option value="yearAsc">年份：舊到新</option><option value="episodesDesc">集數：多到少</option><option value="episodesAsc">集數：少到多</option></select><button id="viewBtn">切換列表</button></div></section>
+<section id="results" class="results"></section><p class="notice">作品清單、收藏及觀看狀態均儲存在本機。請定期匯出「完整備份（JSON）」，或備份至 Supabase，避免清除瀏覽器資料後遺失。</p></main><footer>影視資料庫 PWA · 支援完整 JSON 備份及 Supabase 雲端備份 · 本機資料優先</footer><div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="劇照放大預覽"><button type="button" class="lightbox-close" id="lightboxClose" aria-label="關閉">×</button><button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一張">‹</button><button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一張">›</button><div class="lightbox-panel"><div class="lightbox-img-wrap"><img id="lightboxImg" src="" alt=""></div><div class="lightbox-title" id="lightboxTitle"></div><div class="lightbox-counter" id="lightboxCounter"></div><div class="lightbox-hint">左右滑動或按 ← → 切換 · Esc 關閉</div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 const DBKEY='dramalist_pwa_v1', METAKEY='dramalist_meta_v1';
 const COLS=['中文名稱','英文名稱 / 原文名稱','類形','年份','集數','語言','主要演員 / 聲優','Media Type','Backup 1','backup 2','poster','劇照 1','劇照 2','劇照 3','劇照 4'];
-let rows=[],meta={},listView=false,installPrompt=null;
+let rows=[],meta={},listView=false,installPrompt=null,renderedLimit=200,rowIndex=new Map();
 const $=id=>document.getElementById(id);
 function toast(msg,type){type=type||(/失敗|不足|不正確|找不到/.test(msg)?'error':/^請|沒有資料/.test(msg)?'warn':'ok');const el=$('toast');el.className='toast'+(type==='ok'?'':' '+type);el.innerHTML='<span class="ti">'+({ok:'✓',warn:'!',error:'×'})[type]+'</span><span class="tm"></span>';el.lastChild.textContent=msg;void el.offsetWidth;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),type==='error'?3600:2400)}
 function norm(s){return String(s??'').trim()}
@@ -54,15 +60,51 @@ function parseCSV(text){text=text.replace(/^\uFEFF/,'');let out=[],row=[],cell='
 function get(r,key){return norm(r[key])}
 function pickPoster(r){for(const k of Object.keys(r||{})){if(/^poster/i.test(String(k).trim()))return norm(r[k])}return ''}
 function collectImages(r){const urls=[];const seen=new Set();const add=u=>{u=norm(u);if(/^https?:\/\//i.test(u)&&!seen.has(u)){seen.add(u);urls.push(u)}};if(!r)return urls;add(pickPoster(r)||get(r,'poster'));const keys=Object.keys(r);keys.filter(k=>/^劇照\s*\d+$/i.test(String(k).trim())||/^still/i.test(String(k).trim())).sort((a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true})).forEach(k=>add(r[k]));['劇照 1','劇照 2','劇照 3','劇照 4'].forEach(k=>add(get(r,k)));return urls}
-function keyFor(r){return [get(r,COLS[0]),get(r,COLS[1]),get(r,COLS[3])].join('|').toLowerCase()}
-function save(){try{localStorage.setItem(DBKEY,JSON.stringify(rows));localStorage.setItem(METAKEY,JSON.stringify(meta));return true}catch(e){toast('儲存空間不足，請匯出備份');return false}}
-function load(){try{rows=JSON.parse(localStorage.getItem(DBKEY)||'[]');meta=JSON.parse(localStorage.getItem(METAKEY)||'{}')}catch{rows=[];meta={}}}
+function stableId(r){
+ const lower={};
+ Object.keys(r||{}).forEach(k=>{lower[String(k).trim().toLowerCase()]=norm(r[k])});
+ for(const k of ['bangumi id','bangumi_id','tmdb id','tmdb_id','imdb id','imdb_id','作品id','影片id','id'])if(lower[k])return k+':'+lower[k].toLowerCase();
+ return '';
+}
+function legacyKey(r){return [get(r,COLS[0]),get(r,COLS[1]),get(r,COLS[3])].join('|').toLowerCase()}
+function keyFor(r){return stableId(r)||legacyKey(r)}
+function saveRows(){try{localStorage.setItem(DBKEY,JSON.stringify(rows));return true}catch(e){toast('儲存空間不足，請匯出作品資料');return false}}
+function saveMeta(){try{localStorage.setItem(METAKEY,JSON.stringify(meta));return true}catch(e){toast('儲存空間不足，請匯出收藏與觀看狀態');return false}}
+function save(){const a=saveRows(),b=saveMeta();return a&&b}
+function atomicLocalWrite(entries){
+ const previous={};
+ for(const k of Object.keys(entries))previous[k]=localStorage.getItem(k);
+ try{
+  for(const k of Object.keys(entries)){
+   if(entries[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,entries[k]);
+  }
+  return true;
+ }catch(e){
+  for(const k of Object.keys(previous)){
+   try{if(previous[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,previous[k])}catch{}
+  }
+  return false;
+ }
+}
+function rebuildRowIndex(){rowIndex=new Map(rows.map(r=>[keyFor(r),r]))}
+function reconcileMeta(previousRows){
+ const valid=new Set(rows.map(keyFor)),next={};
+ for(const r of previousRows||[]){
+  const oldKey=legacyKey(r),stableKey=keyFor(r),state=meta[oldKey]||meta[stableKey];
+  if(state&&Object.keys(state).length&&valid.has(stableKey))next[stableKey]={...next[stableKey],...state};
+ }
+ for(const k of Object.keys(meta))if(valid.has(k)&&meta[k]&&Object.keys(meta[k]).length)next[k]={...next[k],...meta[k]};
+ const nextKeys=Object.keys(next),oldKeys=Object.keys(meta);
+ const changed=nextKeys.length!==oldKeys.length||nextKeys.some(k=>JSON.stringify(next[k])!==JSON.stringify(meta[k]));
+ meta=next;rebuildRowIndex();if(changed)saveMeta();
+}
+function load(){try{rows=JSON.parse(localStorage.getItem(DBKEY)||'[]').map(normalizeRow);meta=JSON.parse(localStorage.getItem(METAKEY)||'{}');rebuildRowIndex();reconcileMeta(rows)}catch{rows=[];meta={};rebuildRowIndex()}}
 function options(id,values,first){const sel=$(id),prev=sel.value;sel.innerHTML=`<option value="">${first}</option>`+[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-Hant',{numeric:true})).map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if([...sel.options].some(o=>o.value===prev))sel.value=prev}
 // 類形欄可能混有演員／其他標籤。重要：只認「完整標籤」符合清單的項目，不能用關鍵字包含判斷，否則愛情劇、校園劇等也會被錯當成作品大類。
 const TYPE_ALIASES = new Map([
  ['電影','電影'],['電影版','電影'],['日影','電影'],['韓影','電影'],['港影','電影'],['台影','電影'],['遊戲','遊戲'],['movie','電影'],['movies','電影'],['film','電影'],['films','電影'],
  ['日劇','日劇'],['日本劇','日劇'],['韓劇','韓劇'],['韓國劇','韓劇'],['美劇','美劇'],['美國劇','美劇'],['台劇','台劇'],['台灣劇','台劇'],['港劇','港劇'],['香港劇','港劇'],['中劇','陸劇'],['陸劇','陸劇'],['中國劇','陸劇'],['泰劇','泰劇'],['英劇','英劇'],['法劇','法劇'],['德劇','德劇'],['網劇','網劇'],['電視劇','電視劇'],['短劇','短劇'],
- ['動畫','動畫'],['動漫','動畫'],['anime','動畫'],['TVB','TVB'],['綜藝','綜藝'],['番組','綜藝'],['紀錄片','紀錄片'],['紀錄','紀錄片'],['特攝','特攝'],['遊戲','遊戲'],['劇場版','電影'],['tv show','電視節目'],['series','電視劇'],['drama','電視劇']
+ ['動畫','動畫'],['動漫','動畫'],['anime','動畫'],['TVB','TVB'],['綜藝','綜藝'],['番組','綜藝'],['紀錄片','紀錄片'],['紀錄','紀錄片'],['特攝','特攝'],['舞台劇','舞台劇'],['劇場版','電影'],['tv show','電視節目'],['series','電視劇'],['drama','電視劇']
 ]);
 function splitTags(v){return String(v||'').split(/[、,，;；|／\/]+/).map(x=>x.trim()).filter(Boolean)}
 function canonicalType(tag){return TYPE_ALIASES.get(String(tag||'').trim().toLocaleLowerCase()) || TYPE_ALIASES.get(String(tag||'').trim()) || ''}
@@ -103,12 +145,24 @@ function actorTags(r){return [...new Set(splitTags(get(r,COLS[6])).map(x=>x.trim
 function refreshOptions(){options('typeFilter',[...rows.flatMap(typeTags),...rows.flatMap(r=>splitTags(get(r,COLS[6])).filter(x=>/^tvb$/i.test(x)).map(()=> 'TVB'))],'全部作品類型');options('themeFilter',rows.flatMap(themeTags),'全部題材');options('actorFilter',rows.flatMap(actorTags),'全部演員／聲優');options('languageFilter',rows.map(r=>get(r,COLS[5])),'全部語言');options('yearFilter',rows.map(r=>get(r,COLS[3])),'全部年份')}
 function isFav(r){return !!meta[keyFor(r)]?.fav}function isWatched(r){return !!meta[keyFor(r)]?.watched}
 function filtered(){const q=$('search').value.trim().toLocaleLowerCase();let a=rows.filter(r=>{const all=COLS.slice(0,10).map(k=>get(r,k)).join(' ').toLocaleLowerCase();const selectedType=$('typeFilter').value,selectedTheme=$('themeFilter').value,selectedActor=$('actorFilter').value;const rowTypes=[...typeTags(r),...(splitTags(get(r,COLS[6])).some(x=>/^tvb$/i.test(x))?['TVB']:[])];return(!q||all.includes(q))&&(!selectedType||rowTypes.includes(selectedType))&&(!selectedTheme||themeTags(r).includes(selectedTheme))&&(!selectedActor||actorTags(r).includes(selectedActor))&&(!$('languageFilter').value||get(r,COLS[5])===$('languageFilter').value)&&(!$('yearFilter').value||get(r,COLS[3])===$('yearFilter').value)&&(!$('favOnly').checked||isFav(r))&&(!$('watchedOnly').checked||isWatched(r))&&(!$('unwatchedOnly').checked||!isWatched(r))});const s=$('sortSelect').value;const rowIdx=s==='added'?new Map(rows.map((r,i)=>[r,i])):null;a.sort((x,y)=>{if(s==='added')return rowIdx.get(y)-rowIdx.get(x);if(s==='yearDesc')return (+get(y,COLS[3])||0)-(+get(x,COLS[3])||0);if(s==='yearAsc')return (+get(x,COLS[3])||0)-(+get(y,COLS[3])||0);if(s==='episodesDesc')return (+get(y,COLS[4])||0)-(+get(x,COLS[4])||0);if(s==='episodesAsc')return (+get(x,COLS[4])||0)-(+get(y,COLS[4])||0);return get(x,COLS[0]).localeCompare(get(y,COLS[0]),'zh-Hant',{numeric:true})});return a}
-function card(r){const k=keyFor(r),f=isFav(r),w=isWatched(r);const imgs=collectImages(r);const pu=imgs[0]||'';const multi=imgs.length>1;const poster=pu?`<div class="poster" data-poster="${esc(pu)}" data-key="${esc(k)}" data-title="${esc(get(r,COLS[0])||'（未命名）')}" role="button" tabindex="0" aria-label="放大劇照${multi?'（可左右切換）':''}"><img src="${esc(pu)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${multi?`<span class="poster-count">${imgs.length}</span>`:''}</div>`:'';const details=[[ '年份',COLS[3] ],['集數',COLS[4]],['語言',COLS[5]],['主要演員／聲優',COLS[6]]].filter(([_,c])=>get(r,c)).map(([l,c])=>`<div><b>${l}：</b>${esc(get(r,c))}</div>`).join('');const chips=[...typeTags(r),...themeTags(r)].slice(0,7).map(x=>`<span class="chip">${esc(x)}</span>`).join('');return `<article class="item"><div class="itemtop"><div class="itemmain"><div class="chips">${get(r,COLS[7])?`<span class="chip">${esc(get(r,COLS[7]))}</span>`:''}${w?'<span class="chip">已觀看</span>':''}</div><h2>${esc(get(r,COLS[0])||'（未命名）')}</h2>${get(r,COLS[1])?`<div class="original">${esc(get(r,COLS[1]))}</div>`:''}<div class="chips">${chips}</div><div class="details">${details}</div></div>${poster}</div><div class="locations">${get(r,COLS[8])?`<div>📁 <b>Backup 1：</b>${esc(get(r,COLS[8]))}</div>`:''}${get(r,COLS[9])?`<div>💾 <b>Backup 2：</b>${esc(get(r,COLS[9]))}</div>`:''}</div><div class="cardactions"><button data-action="fav" data-key="${esc(k)}" class="${f?'on':''}">${f?'★ 已收藏':'☆ 收藏'}</button><button data-action="watched" data-key="${esc(k)}" class="${w?'on':''}">${w?'✓ 已觀看':'標記已觀看'}</button><button type="button" class="google-search" data-title="${esc(get(r,COLS[0]))}" data-original="${esc(get(r,COLS[1]))}">🔎 Google 搜尋</button></div></article>`}
-function render(){const a=filtered();$('totalCount').textContent=rows.length.toLocaleString();$('shownCount').textContent=a.length.toLocaleString();$('favCount').textContent=rows.filter(isFav).length.toLocaleString();$('resultLabel').textContent=rows.length?`顯示 ${a.length.toLocaleString()} / ${rows.length.toLocaleString()} 部作品`:'請先還原完整備份或更新雲端作品清單';$('results').innerHTML=a.length?a.map(card).join(''):`<div class="empty"><div style="font-size:32px;margin-bottom:8px">${rows.length?'🔎':'📂'}</div><b>${rows.length?'沒有符合條件的作品':'尚未載入資料'}</b><p>${rows.length?'試試其他關鍵字，或清除部分篩選。':'可在右上角「資料管理」匯入完整 JSON 備份、還原 Supabase 備份，或更新雲端作品清單。'}</p></div>`;$('results').style.gridTemplateColumns=listView?'1fr':''}
-function resetFilters(){['search','typeFilter','themeFilter','actorFilter','languageFilter','yearFilter'].forEach(id=>$(id).value='');['favOnly','watchedOnly','unwatchedOnly'].forEach(id=>$(id).checked=false);render()}
+function card(r){const k=keyFor(r),f=isFav(r),w=isWatched(r);const imgs=collectImages(r);const pu=imgs[0]||'';const multi=imgs.length>1;const poster=pu?`<div class="poster" data-poster="${esc(pu)}" data-key="${esc(k)}" data-title="${esc(get(r,COLS[0])||'（未命名）')}" role="button" tabindex="0" aria-label="放大劇照${multi?'（可左右切換）':''}"><img src="${esc(pu)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()">${multi?`<span class="poster-count">${imgs.length}</span>`:''}</div>`:'';const details=[[ '年份',COLS[3] ],['集數',COLS[4]],['語言',COLS[5]],['主要演員／聲優',COLS[6]]].filter(([_,c])=>get(r,c)).map(([l,c])=>`<div><b>${l}：</b>${esc(get(r,c))}</div>`).join('');const chips=[...typeTags(r),...themeTags(r)].slice(0,7).map(x=>`<span class="chip">${esc(x)}</span>`).join('');return `<article class="item"><div class="itemtop"><div class="itemmain"><div class="chips">${get(r,COLS[7])?`<span class="chip">${esc(get(r,COLS[7]))}</span>`:''}${w?'<span class="chip">已觀看</span>':''}</div><h2>${esc(get(r,COLS[0])||'（未命名）')}</h2>${get(r,COLS[1])?`<div class="original">${esc(get(r,COLS[1]))}</div>`:''}<div class="chips">${chips}</div><div class="details">${details}</div></div>${poster}</div><div class="locations">${get(r,COLS[8])?`<div>📁 <b>Backup 1：</b>${esc(get(r,COLS[8]))}</div>`:''}${get(r,COLS[9])?`<div>💾 <b>Backup 2：</b>${esc(get(r,COLS[9]))}</div>`:''}</div><div class="cardactions"><button type="button" data-action="fav" data-key="${esc(k)}" class="${f?'on':''}" aria-pressed="${f?'true':'false'}">${f?'★ 已收藏':'☆ 收藏'}</button><button type="button" data-action="watched" data-key="${esc(k)}" class="${w?'on':''}" aria-pressed="${w?'true':'false'}">${w?'✓ 已觀看':'標記已觀看'}</button><button type="button" class="google-search" data-title="${esc(get(r,COLS[0]))}" data-original="${esc(get(r,COLS[1]))}">🔎 Google 搜尋</button></div></article>`}
+function render(){const a=filtered();$('totalCount').textContent=rows.length.toLocaleString();$('shownCount').textContent=a.length.toLocaleString();$('favCount').textContent=rows.filter(isFav).length.toLocaleString();$('resultLabel').textContent=rows.length?`顯示 ${Math.min(renderedLimit,a.length).toLocaleString()} / ${a.length.toLocaleString()} 部作品（共 ${rows.length.toLocaleString()} 部）`:'請先還原完整備份或更新雲端作品清單';const slice=a.slice(0,renderedLimit);let html=slice.length?slice.map(card).join(''):`<div class="empty"><div style="font-size:32px;margin-bottom:8px">${rows.length?'🔎':'📂'}</div><b>${rows.length?'沒有符合條件的作品':'尚未載入資料'}</b><p>${rows.length?'試試其他關鍵字，或清除部分篩選。':'可在右上角「資料管理」匯入完整 JSON 備份、還原 Supabase 備份，或更新雲端作品清單。'}</p></div>`;if(a.length>renderedLimit)html+=`<button type="button" id="loadMoreBtn" class="menu-action" style="grid-column:1/-1">載入更多（剩 ${(a.length-renderedLimit).toLocaleString()} 部）</button>`;$('results').innerHTML=html;$('results').classList.toggle('list-view',listView);$('results').style.gridTemplateColumns=listView?'1fr':''}
+function resetFilters(){['search','typeFilter','themeFilter','actorFilter','languageFilter','yearFilter'].forEach(id=>$(id).value='');['favOnly','watchedOnly','unwatchedOnly'].forEach(id=>$(id).checked=false);$('sortSelect').value='title';renderedLimit=200;render()}
 const REMOTE_CSV_URL='https://docs.google.com/spreadsheets/d/1jctBbMbpZwKjyochNBbJardILxE5d3VILieEcYFTVwA/gviz/tq?tqx=out:csv&gid=544251548';
 const STILL_RE=/^劇照\s*\d+$/i,POSTER_RE=/^poster/i;
-function normalizeRow(r){r=r||{};const o={};COLS.forEach(c=>o[c]=norm(r[c]));Object.keys(r).forEach(k=>{const kk=String(k).trim();if(!kk)return;if(STILL_RE.test(kk)||POSTER_RE.test(kk))o[kk]=norm(r[k])});if(!o.poster)o.poster=pickPoster(r);return o}
+function normalizeRow(r){
+ r=r||{};
+ const lower={},o={};
+ Object.keys(r).forEach(k=>{lower[String(k).trim().toLowerCase()] = r[k]});
+ COLS.forEach(c=>o[c]=norm(lower[String(c).trim().toLowerCase()]));
+ Object.keys(r).forEach(k=>{
+  const kk=String(k).trim(),lk=kk.toLowerCase();
+  if(!kk)return;
+  if(STILL_RE.test(kk)||POSTER_RE.test(kk)||/^(bangumi ?id|bangumi_id|tmdb ?id|tmdb_id|imdb ?id|imdb_id|作品id|影片id|id)$/i.test(lk))o[kk]=norm(r[k]);
+ });
+ if(!o.poster)o.poster=pickPoster(r);
+ return o;
+}
 $('updateCsvBtn').addEventListener('click',async()=>{
  const btn=$('updateCsvBtn');if(btn.disabled)return;btn.disabled=true;const oldText=btn.textContent;btn.textContent='更新中…';
  try{
@@ -125,14 +179,25 @@ $('updateCsvBtn').addEventListener('click',async()=>{
   if(!headers.includes('中文名稱'))throw Error('找不到「中文名稱」欄位（實際欄位：'+headers.filter(Boolean).slice(0,8).join('、')+'）');
   const nextRows=parsed.map(normalizeRow).filter(r=>get(r,'中文名稱')||get(r,'英文名稱 / 原文名稱'));
   if(!nextRows.length)throw Error('解析後沒有可用作品');
-  try{localStorage.setItem(DBKEY,JSON.stringify(nextRows));}
-  catch(se){
-    // 寫入失敗：rows、更新時間都不變，等於「未套用」
-    throw Error('未套用更新：無法寫入本機（儲存空間不足），目前資料維持不變。請先匯出備份並清除網站資料後再試：'+(se&&se.name?se.name:''));
-  }
+  const oldRows=rows;
+  const previousRows=rows;
   rows=nextRows;
-  setListUpdated(new Date().toISOString());
-  try{localStorage.setItem(METAKEY,JSON.stringify(meta));}catch{}
+  rebuildRowIndex();
+  reconcileMeta(previousRows);
+  const newListUpdated=new Date().toISOString();
+  const entries={
+   [DBKEY]:JSON.stringify(nextRows),
+   [METAKEY]:JSON.stringify(meta),
+   [LISTKEY]:newListUpdated
+  };
+  if(!atomicLocalWrite(entries)){
+    // 寫入失敗：rows、更新時間都不變，等於「未套用」
+    rows=oldRows;
+    meta=JSON.parse(localStorage.getItem(METAKEY)||'{}');
+    rebuildRowIndex();
+    throw Error('未套用更新：無法寫入本機（儲存空間不足），目前資料維持不變。請先匯出備份並清除網站資料後再試');
+  }
+  setListUpdated(newListUpdated);
   refreshOptions();resetFilters();render();
   const withStills=rows.filter(r=>collectImages(r).length>1).length;
   toast('已更新 '+rows.length.toLocaleString()+' 部作品'+(withStills?'（'+withStills+' 部有多張劇照）':''));
@@ -147,7 +212,23 @@ $('updateCsvBtn').addEventListener('click',async()=>{
 function makeFullBackup(){return {app:'dramalist-pwa',version:1,backupAt:new Date().toISOString(),columns:COLS,rows,meta,listUpdatedAt:getListUpdated()}}
 function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('fullExportBtn').addEventListener('click',()=>{if(!rows.length){toast('沒有資料可備份');return}downloadJSON(makeFullBackup(),'dramalist-full-backup-'+new Date().toISOString().slice(0,10)+'.json');toast('已匯出備份檔')});
-$('backupJsonInput').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const payload=JSON.parse(await file.text());if(!payload||payload.app!=='dramalist-pwa'||!Array.isArray(payload.rows)||!payload.meta||typeof payload.meta!=='object')throw Error('不是有效的備份檔');if(!confirm('匯入備份會取代目前本機資料，要繼續嗎？'))return;const nextRows=payload.rows.map(normalizeRow);rows=nextRows;meta=payload.meta;const saved=save();if(saved&&payload.listUpdatedAt)setListUpdated(payload.listUpdatedAt);refreshOptions();resetFilters();render();toast('已還原 '+rows.length.toLocaleString()+' 部作品'+(saved?'':'，但未能存入本機，請先匯出備份'),saved?'ok':'warn')}catch(err){toast('匯入失敗：'+err.message)}finally{e.target.value=''}});
+$('backupJsonInput').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text());
+  if(!payload||payload.app!=='dramalist-pwa'||!Array.isArray(payload.rows)||!payload.meta||typeof payload.meta!=='object')throw Error('不是有效的備份檔');
+  if(!confirm('匯入備份會取代目前本機資料，要繼續嗎？'))return;
+  const nextRows=payload.rows.map(normalizeRow),nextMeta=payload.meta;
+  const entries={[DBKEY]:JSON.stringify(nextRows),[METAKEY]:JSON.stringify(nextMeta)};
+  if(payload.listUpdatedAt)entries[LISTKEY]=payload.listUpdatedAt;
+  if(!atomicLocalWrite(entries))throw Error('匯入失敗：無法寫入本機（儲存空間不足），目前資料維持不變');
+  rows=nextRows;meta=nextMeta;rebuildRowIndex();reconcileMeta(nextRows);
+  refreshOptions();resetFilters();render();
+  if(payload.listUpdatedAt)setListUpdated(payload.listUpdatedAt);else renderListUpdated();
+  toast('已還原 '+rows.length.toLocaleString()+' 部作品','ok');
+ }catch(err){toast(err.message&&err.message.startsWith('匯入失敗')?err.message:'匯入失敗：'+err.message)}
+ finally{e.target.value=''}
+});
 // Supabase 全資料備份：沿用現有 public.notepad_data（id text, data jsonb, updated_at timestamptz），不建立新 table。
 const SB_EMAIL_KEY='dramalist_supabase_email_v1';
 const SB_URL='https://wanknivxcsrasdkkxmfr.supabase.co';
@@ -184,14 +265,58 @@ const LISTKEY='dramalist_list_updated_v1';
 function getListUpdated(){try{return localStorage.getItem(LISTKEY)||''}catch{return ''}}
 function renderListUpdated(){const el=$('listUpdated');if(!el)return;const v=getListUpdated();const d=v?new Date(v):null;el.textContent=d&&!isNaN(d)?'作品清單最後更新：'+d.toLocaleDateString('sv-SE'):(rows.length?'作品清單最後更新：未有紀錄（請按「更新雲端作品清單」）':'作品清單最後更新：—')}
 function setListUpdated(iso){try{localStorage.setItem(LISTKEY,iso)}catch{}renderListUpdated()}
-let autoBackupTimer=null,autoBackupRunning=false;
-function autoBackupSoon(){const email=readSBEmail();if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('請先在「資料管理」輸入 Email，才能自動雲端備份');return}setSBEmail(email);clearTimeout(autoBackupTimer);autoBackupTimer=setTimeout(async()=>{if(autoBackupRunning){autoBackupSoon();return}autoBackupRunning=true;try{const id=await sbBackup(email,{app:'dramalist-pwa',version:1,backupAt:new Date().toISOString(),columns:COLS,rows,meta,listUpdatedAt:getListUpdated()});toast('已自動備份至雲端')}catch(e){toast('自動備份失敗：'+e.message)}finally{autoBackupRunning=false}},900)}
+let cloudBackupTimer=null,cloudBackupDirty=false,cloudBackupRunning=false;
+function scheduleCloudBackup(){
+ cloudBackupDirty=true;
+ clearTimeout(cloudBackupTimer);
+ cloudBackupTimer=setTimeout(async()=>{
+  if(!cloudBackupDirty||cloudBackupRunning)return;
+  const email=(typeof readSBEmail==='function'?readSBEmail():getSBEmail()).trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return;
+  cloudBackupRunning=true;cloudBackupDirty=false;
+  try{await sbBackup(email,{app:'dramalist-pwa',version:1,backupAt:new Date().toISOString(),columns:COLS,rows,meta,listUpdatedAt:getListUpdated()})}
+  catch(e){cloudBackupDirty=true}
+   finally{cloudBackupRunning=false;if(cloudBackupDirty)cloudBackupTimer=setTimeout(scheduleCloudBackup,10000)}
+ },10000);
+}
 function sbHeaders(extra){return {'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Accept':'application/json',...(extra||{})}}
 async function sbBackup(email,payload){const id=SB_ID_PREFIX+email;const res=await fetch(SB_URL+'/rest/v1/notepad_data?on_conflict=id',{method:'POST',headers:sbHeaders({'Prefer':'resolution=merge-duplicates,return=minimal'}),body:JSON.stringify({id,data:payload,updated_at:new Date().toISOString()})});if(!res.ok)throw Error('寫入失敗（HTTP '+res.status+'），請檢查 RLS 設定');return id}
 async function sbRestore(email){const id=SB_ID_PREFIX+email;const res=await fetch(SB_URL+'/rest/v1/notepad_data?id=eq.'+encodeURIComponent(id)+'&select=data,updated_at',{method:'GET',headers:sbHeaders(),cache:'no-store'});if(!res.ok)throw Error('讀取失敗（HTTP '+res.status+'），請檢查 RLS 設定');const data=await res.json();if(!data.length)throw Error('找不到此 Email 的備份');return {id,rec:data[0]}}
 $('supabaseBackupBtn').addEventListener('click',async()=>{if(!rows.length){toast('沒有資料可備份');return}const email=needSBEmail();if(!email)return;if(typeof navigator!=='undefined'&&navigator.onLine===false){toast('目前離線，無法備份至雲端','warn');return}const b=$('supabaseBackupBtn');b.disabled=true;const old=b.textContent;b.textContent='備份中…';try{const payload={app:'dramalist-pwa',version:1,backupAt:new Date().toISOString(),columns:COLS,rows,meta,listUpdatedAt:getListUpdated()};const id=await sbBackup(email,payload);toast('已備份至雲端（'+rows.length.toLocaleString()+' 部作品）')}catch(e){toast('備份失敗：'+e.message)}finally{b.disabled=false;b.textContent=old}});
-$('supabaseRestoreBtn').addEventListener('click',async()=>{const email=needSBEmail();if(!email)return;if(typeof navigator!=='undefined'&&navigator.onLine===false){toast('目前離線，無法匯入雲端備份','warn');return}if(!confirm('匯入雲端備份會取代目前本機資料，要繼續嗎？'))return;const b=$('supabaseRestoreBtn');b.disabled=true;const old=b.textContent;b.textContent='匯入中…';try{const {rec}=await sbRestore(email);const payload=rec.data;if(!payload||payload.app!=='dramalist-pwa'||!Array.isArray(payload.rows)||!payload.meta||typeof payload.meta!=='object')throw Error('備份格式不正確');rows=payload.rows.map(normalizeRow);meta=payload.meta;const saved=save();if(saved&&payload.listUpdatedAt)setListUpdated(payload.listUpdatedAt);refreshOptions();resetFilters();render();toast('已匯入 '+rows.length.toLocaleString()+' 部作品'+(saved?'':'，但未能存入本機，請先匯出備份'),saved?'ok':'warn')}catch(e){toast('匯入失敗：'+e.message)}finally{b.disabled=false;b.textContent=old}});
-$('results').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const r=rows.find(x=>keyFor(x)===b.dataset.key);if(!r)return;meta[b.dataset.key]=meta[b.dataset.key]||{};meta[b.dataset.key][b.dataset.action]=!meta[b.dataset.key][b.dataset.action];save();if($('favOnly').checked||$('watchedOnly').checked||$('unwatchedOnly').checked){render()}else{const a=b.dataset.action,on=!!meta[b.dataset.key][a];b.classList.toggle('on',on);b.textContent=a==='fav'?(on?'★ 已收藏':'☆ 收藏'):(on?'✓ 已觀看':'標記已觀看');$('favCount').textContent=rows.filter(isFav).length.toLocaleString()}autoBackupSoon()});
+$('supabaseRestoreBtn').addEventListener('click',async()=>{
+ const email=needSBEmail();if(!email)return;
+ if(typeof navigator!=='undefined'&&navigator.onLine===false){toast('目前離線，無法匯入雲端備份','warn');return}
+ if(!confirm('匯入雲端備份會取代目前本機資料，要繼續嗎？'))return;
+ const b=$('supabaseRestoreBtn');b.disabled=true;const old=b.textContent;b.textContent='匯入中…';
+ try{
+  const {rec}=await sbRestore(email);const payload=rec.data;
+  if(!payload||payload.app!=='dramalist-pwa'||!Array.isArray(payload.rows)||!payload.meta||typeof payload.meta!=='object')throw Error('備份格式不正確');
+  const nextRows=payload.rows.map(normalizeRow),nextMeta=payload.meta;
+  const entries={[DBKEY]:JSON.stringify(nextRows),[METAKEY]:JSON.stringify(nextMeta)};
+  if(payload.listUpdatedAt)entries[LISTKEY]=payload.listUpdatedAt;
+  if(!atomicLocalWrite(entries))throw Error('無法寫入本機（儲存空間不足），目前資料維持不變');
+  const oldRows=rows;rows=nextRows;meta=nextMeta;rebuildRowIndex();reconcileMeta(oldRows);
+  refreshOptions();resetFilters();render();
+  if(payload.listUpdatedAt)setListUpdated(payload.listUpdatedAt);
+  toast('已匯入 '+rows.length.toLocaleString()+' 部作品','ok');
+ }catch(e){toast('匯入失敗：'+e.message)}
+ finally{b.disabled=false;b.textContent=old}
+});
+$('results').addEventListener('click',e=>{
+ if(e.target.closest('#loadMoreBtn')){renderedLimit+=200;render();return}
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const r=rowIndex.get(b.dataset.key);if(!r)return;
+ meta[b.dataset.key]=meta[b.dataset.key]||{};
+ meta[b.dataset.key][b.dataset.action]=!meta[b.dataset.key][b.dataset.action];
+ if(!saveMeta()){delete meta[b.dataset.key][b.dataset.action];if(!Object.keys(meta[b.dataset.key]).length)delete meta[b.dataset.key];return}
+ scheduleCloudBackup();
+ if($('favOnly').checked||$('watchedOnly').checked||$('unwatchedOnly').checked){render()}else{
+  const a=b.dataset.action,on=!!meta[b.dataset.key][a];
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  b.textContent=a==='fav'?(on?'★ 已收藏':'☆ 收藏'):(on?'✓ 已觀看':'標記已觀看');
+  $('favCount').textContent=rows.filter(isFav).length.toLocaleString();
+ }
+});
 $('results').addEventListener('click',e=>{const b=e.target.closest('button.google-search');if(!b)return;const query=[b.dataset.title,b.dataset.original].filter(Boolean).join(' ');if(!query.trim())return;window.open('https://www.google.com/search?q='+encodeURIComponent(query),'_blank','noopener,noreferrer')});
 (function(){
  const lb=$('lightbox'),img=$('lightboxImg'),title=$('lightboxTitle'),closeBtn=$('lightboxClose');
@@ -223,12 +348,14 @@ $('results').addEventListener('click',e=>{const b=e.target.closest('button.googl
   showAt(index);
   lb.classList.add('open');
   document.body.style.overflow='hidden';
+  document.querySelectorAll('header,main,footer').forEach(el=>el.inert=true);
   closeBtn.focus({preventScroll:true});
  }
  function closeLB(){
   if(!lb.classList.contains('open'))return;
   lb.classList.remove('open');
   document.body.style.overflow='';
+  document.querySelectorAll('header,main,footer').forEach(el=>el.inert=false);
   token++;img.removeAttribute('src');
   images=[];index=0;
   if(lastFocus&&typeof lastFocus.focus==='function')try{lastFocus.focus({preventScroll:true})}catch{}
@@ -241,6 +368,14 @@ $('results').addEventListener('click',e=>{const b=e.target.closest('button.googl
  document.addEventListener('keydown',e=>{
   if(!lb.classList.contains('open'))return;
   if(e.key==='Escape'){closeLB();return}
+  if(e.key==='Tab'){
+   const focusable=[...lb.querySelectorAll('button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>getComputedStyle(el).display!=='none');
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+   return;
+  }
   if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
   if(e.key==='ArrowRight'){e.preventDefault();go(1)}
  });
@@ -279,7 +414,7 @@ $('results').addEventListener('click',e=>{const b=e.target.closest('button.googl
  });
 })();
 
-let searchTimer;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,150)});['typeFilter','themeFilter','actorFilter','languageFilter','yearFilter','favOnly','watchedOnly','unwatchedOnly','sortSelect'].forEach(id=>$(id).addEventListener('input',render));$('resetBtn').addEventListener('click',resetFilters);$('viewBtn').addEventListener('click',()=>{listView=!listView;$('viewBtn').textContent=listView?'切換卡片':'切換列表';$('results').style.gridTemplateColumns=listView?'1fr':''});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').addEventListener('click',async()=>{if(!installPrompt){toast('請用瀏覽器選單「加到主畫面」');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
+let searchTimer;$('search').addEventListener('input',()=>{clearTimeout(searchTimer);renderedLimit=200;searchTimer=setTimeout(render,150)});['typeFilter','themeFilter','actorFilter','languageFilter','yearFilter','favOnly','watchedOnly','unwatchedOnly','sortSelect'].forEach(id=>$(id).addEventListener('input',()=>{renderedLimit=200;render()}));$('resetBtn').addEventListener('click',resetFilters);$('viewBtn').addEventListener('click',()=>{listView=!listView;$('viewBtn').textContent=listView?'切換卡片':'切換列表';$('results').classList.toggle('list-view',listView);$('results').style.gridTemplateColumns=listView?'1fr':''});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').classList.remove('hidden')});$('installBtn').addEventListener('click',async()=>{if(!installPrompt){toast('請用瀏覽器選單「加到主畫面」');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').classList.add('hidden')});
 document.addEventListener('pointerdown',e=>{const m=document.querySelector('.action-menu');if(m&&m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{const m=document.querySelector('.action-menu');if(e.key==='Escape'&&m&&m.open)m.open=false});
 (function(){const menu=document.querySelector('.action-menu'),panel=menu&&menu.querySelector('.action-panel');if(!panel)return;const okMail=()=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(readSBEmail());panel.addEventListener('click',e=>{const b=e.target.closest('button.menu-action');if(!b)return;if((b.id==='supabaseBackupBtn'||b.id==='supabaseRestoreBtn')&&!okMail())return;menu.open=false});panel.addEventListener('change',e=>{if(e.target.id==='backupJsonInput')menu.open=false})})();
 load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.csv').then(r=>{if(!r.ok)throw Error('no bundled csv');return r.text()}).then(t=>{const parsed=parseCSV(t);if(parsed.length){rows=parsed.map(normalizeRow);if(save())setListUpdated(new Date().toISOString());refreshOptions();render();toast('已載入作品清單')}}).catch(()=>{});}refreshOptions();render();renderListUpdated();if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(reg=>{reg.update().catch(()=>{})}).catch(()=>{})});
@@ -543,7 +678,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
             </div>
             <div class="card-footer">
               <span>${item.totalVotes ? item.totalVotes + ' 人評分' : ''}</span>
-              <a href="${item.url}" target="_blank" rel="noopener">在 Bangumi 查看 →</a>
+              <a href="${/^https?:\/\//i.test(item.url||'')?esc(item.url):'#'}" target="_blank" rel="noopener">在 Bangumi 查看 →</a>
             </div>
           </article>
         `;
@@ -755,7 +890,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         <article class="card">
           ${m.poster_url?`<img class="poster" loading="lazy" referrerpolicy="no-referrer" src="${esc(m.poster_url)}" alt="${esc(m.title)}">`:`<div class="poster"></div>`}
           <div class="info">
-            <h2 class="title"><a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.title)}</a></h2>
+            <h2 class="title"><a href="${esc(/^https?:\/\//i.test(m.url||'')?m.url:'#')}" target="_blank" rel="noopener">${esc(m.title)}</a></h2>
             ${m.full_name&&m.full_name!==m.title?`<div class="en">${esc(m.full_name)}</div>`:""}
             <div class="date">${fmtDate(m)}</div>
             <div class="chips">
@@ -1279,4 +1414,4 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
   }catch(err){console.error('[stream]',err)}
 })();
 </script>
-<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});</script></body></html>
+</body></html>
