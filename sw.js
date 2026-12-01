@@ -1,6 +1,6 @@
 /* 追劇本本 – offline-first Service Worker
    策略：同源 GET 一律 cache-first；離線時導航回退到 index.html；不碰外部資源 */
-const CACHE = 'dramalist-pwa-v2';
+const CACHE = 'dramalist-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const ASSETS = [
   './icon.svg',
   './icon-192.png',
   './dramalist.csv',
+  './opencc-full.js',
   './sw.js'
 ];
 
