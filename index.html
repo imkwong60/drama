@@ -435,7 +435,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
       return new Promise(function(res){
         if(window.OpenCC) return res();
         var s=document.createElement('script');
-        s.src='https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js';
+        s.src='./opencc-full.js';
         s.onload=function(){res()}; s.onerror=function(){res()};
         document.head.appendChild(s);
       });
