@@ -1,0 +1,36 @@
+name: ViuTV Drama Monitor
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # 每 6 小時執行一次
+  workflow_dispatch:      # 容許你手動按按鈕執行測試
+
+jobs:
+  check-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout代碼
+        uses: actions/checkout@v3
+
+      - name: 設定 Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: 安裝必要套件
+        run: pip install requests pywebpush
+
+      - name: 執行爬蟲腳本
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION_JSON: ${{ secrets.PUSH_SUBSCRIPTION_JSON }}
+        run: python viutv_scraper.py
+
+      - name: 如果有新劇就自動 Commit
+        if: env.HAS_NEW_DRAMA == 'true'
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "ViuTV Bot"
+          git add last_dramas.json
+          git commit -m "Update drama list: $(date)"
+          git push
