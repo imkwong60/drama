@@ -2,8 +2,8 @@ name: ViuTV Drama Monitor
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # 每 6 小時執行一次
-  workflow_dispatch:      # 容許你手動按按鈕執行測試
+    - cron: '0 */6 * * *' 
+  workflow_dispatch:      
 
 jobs:
   check-and-push:
@@ -15,10 +15,13 @@ jobs:
       - name: 設定 Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          # 改用 3.10，呢個版本喺 ubuntu-latest 最穩定
+          python-version: '3.10' 
 
       - name: 安裝必要套件
-        run: pip install requests pywebpush
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests pywebpush
 
       - name: 執行爬蟲腳本
         env:
