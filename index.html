@@ -607,7 +607,7 @@ load();if(!rows.length&&/^https?:$/.test(location.protocol)){fetch('./dramalist.
         var url=item.url&&/^https?:\/\//i.test(item.url)?esc(item.url):('https://bgm.tv/subject/'+esc(String(item.id||'')));
         return '<article class="card">'+
           '<div class="cover">'+
-            (cover?'<img src="'+cover+'" alt="'+title+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display=\\'none\\'" />':'')+
+            (cover?'<img src="'+cover+'" alt="'+title+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />':'')+
             (item.air_date?'<span class="badge">'+esc(item.air_date)+'</span>':'')+
             '<span class="badge score">'+scoreText+'</span>'+
             (platform?'<span class="badge platform">'+platform+'</span>':'')+
